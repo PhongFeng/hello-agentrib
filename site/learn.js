@@ -7,18 +7,20 @@
       'skip': '跳到正文内容',
       'brand.learn': '学习路线',
       'nav.roadmap': '全景路线',
-      'nav.simulators': '交互动画',
+      'nav.simulators': '仿真模拟',
+      'nav.games': '游戏工坊',
       'nav.videos': '视频精选',
       'nav.projects': '实战蓝图',
       'nav.radar': '技术雷达',
       'hero.h1.pre': '用',
-      'hero.h1.em1': '图解、动画与视频',
-      'hero.h1.mid': '，从零看懂 ',
+      'hero.h1.em1': '图解、仿真模拟、视频与游戏',
+      'hero.h1.mid': '，从零看懂并亲手造出 ',
       'hero.h1.em2': 'AI Agent',
       'hero.h1.post': '。',
-      'hero.sub': '告别枯燥代码墙与万字长文。先用生活类比和交互动画吃透底层逻辑，再配精选视频讲解，最后直接指挥 AI 编程助手做出能上线的 Agent。',
+      'hero.sub': '告别枯燥代码墙与万字长文。先用生活类比、仿真模拟与闯关游戏吃透底层逻辑，再配精选视频讲解，直接组装并交付能上线的 AI Agent。',
       'hero.cta1': '开始看图学 Stage 00',
-      'hero.cta2': '直接玩 4 个交互动画',
+      'hero.ctaGame': '进入游戏工坊 →',
+      'hero.cta2': '体验 4 个仿真模拟',
       'hero.cta3': 'Agentrib 原创视频 ↗',
       'persona.label': '快速高亮你的路线：',
       'persona.all': '查看全部 9 阶段',
@@ -27,8 +29,8 @@
       'progress.export': '导出进度',
       'progress.import': '导入',
       'progress.reset': '重置',
-      'sec.sim.h2': '交互式逻辑微模拟器',
-      'sec.sim.sub': '不用写代码，亲手点几下按钮，直观看见 Agent 循环、上下文压缩、权限拦截与多智能体分工到底如何运转。',
+      'sec.sim.h2': '仿真模拟',
+      'sec.sim.sub': '交互式逻辑微模拟器——不用写代码，亲手点几下按钮，直观看见 Agent 循环、上下文压缩、权限拦截与多智能体分工到底如何运转。',
       'sim.tab.loop': 'Agent 循环与报错自救',
       'sim.tab.context': '上下文膨胀与压缩',
       'sim.tab.harness': 'Harness / MCP / 权限门控',
@@ -49,18 +51,20 @@
       'skip': 'Skip to main content',
       'brand.learn': 'Learn',
       'nav.roadmap': 'Roadmap',
-      'nav.simulators': 'Simulators',
+      'nav.simulators': 'Simulations',
+      'nav.games': 'Game Arcade',
       'nav.videos': 'Videos',
       'nav.projects': 'Blueprints',
       'nav.radar': 'Tech Radar',
-      'hero.h1.pre': 'Learn ',
-      'hero.h1.em1': 'AI Agents Visually',
+      'hero.h1.pre': 'Learn & Build ',
+      'hero.h1.em1': 'AI Agents',
       'hero.h1.mid': ' — via ',
-      'hero.h1.em2': 'Diagrams, Animations & Videos',
+      'hero.h1.em2': 'Diagrams, Simulations, Videos & Games',
       'hero.h1.post': '.',
-      'hero.sub': 'Skip walls of text and hand-typed boilerplate. Grasp core logic with everyday analogies and interactive simulators, watch curated videos, then direct AI coding agents to build and ship.',
+      'hero.sub': 'Skip walls of text and hand-typed boilerplate. Grasp core logic via analogies, simulations, and playable agent-building games, then ship with AI.',
       'hero.cta1': 'Start Stage 00 Visually',
-      'hero.cta2': 'Try 4 Interactive Simulators',
+      'hero.ctaGame': 'Open Game Arcade →',
+      'hero.cta2': 'Try 4 Simulations',
       'hero.cta3': 'Agentrib Original Videos ↗',
       'persona.label': 'Highlight a track:',
       'persona.all': 'All 9 Stages',
@@ -69,8 +73,8 @@
       'progress.export': 'Export JSON',
       'progress.import': 'Import',
       'progress.reset': 'Reset',
-      'sec.sim.h2': 'Interactive Logic Micro-Simulators',
-      'sec.sim.sub': 'No boilerplate required — click through live animated models of the Agent Loop, Context Compaction, Harness HITL Gates, and Multi-Agent Topologies.',
+      'sec.sim.h2': 'Interactive Simulations',
+      'sec.sim.sub': 'Interactive logic micro-simulators — click through live models of the Agent Loop, Context Compaction, Harness HITL Gates, and Multi-Agent Topologies.',
       'sim.tab.loop': 'Agent Loop & Error Recovery',
       'sim.tab.context': 'Context Rot & Compaction',
       'sim.tab.harness': 'Harness, MCP & HITL Gate',
@@ -93,7 +97,7 @@
     lang: detectLang(),
     theme: document.documentElement.getAttribute('data-theme') || 'light',
     persona: 'all',
-    selectedStageId: DATA.roadmap.stages[0].id,
+    selectedStageId: detectInitialStage(),
     stageTab: 'logic',
     activeSim: 'loop',
     videoFilter: 'all',
@@ -111,6 +115,17 @@
     },
     simMulti: { topo: 'supervisor' }
   };
+
+  function detectInitialStage() {
+    try {
+      var sp = new URLSearchParams(window.location.search);
+      var req = sp.get('stage');
+      if (req && DATA.roadmap.stages.some(function (s) { return s.id === req; })) {
+        return req;
+      }
+    } catch (e) {}
+    return DATA.roadmap.stages[0].id;
+  }
 
   function detectLang() {
     try {
@@ -316,7 +331,8 @@
         html += '<div class="rm-node__top">';
         html += '<span class="rm-node__idx">STAGE ' + esc(s.index) + ' · ' + esc(L(s.estimatedTime)) + '</span>';
         html += '<span class="rm-node__badges">';
-        if (s.simulator) html += '<span class="tag-chip tag-chip--sim">' + (state.lang === 'zh' ? '交互动画' : 'SIM') + '</span>';
+        if (s.simulator) html += '<span class="tag-chip tag-chip--sim">' + (state.lang === 'zh' ? '仿真模拟' : 'SIM') + '</span>';
+        if (s.gameLevel) html += '<span class="tag-chip tag-chip--game">' + (state.lang === 'zh' ? '游戏' : 'PLAY') + '</span>';
         if (vidCount) html += '<span class="tag-chip">' + vidCount + (state.lang === 'zh' ? ' 视频' : ' VID') + '</span>';
         if (done) html += '<span class="tag-chip tag-chip--done">✓</span>';
         html += '</span></div>';
@@ -389,7 +405,8 @@
     var html = '<div class="stage-head">';
     html += '<div>';
     html += '<div class="stage-meta"><span class="stage-kicker">STAGE ' + esc(s.index) + '</span><span class="tag-chip">' + esc(L(s.estimatedTime)) + '</span>';
-    if (s.simulator) html += '<span class="tag-chip tag-chip--sim">' + (state.lang === 'zh' ? '含配套交互动画' : 'Interactive Simulator') + '</span>';
+    if (s.simulator) html += '<span class="tag-chip tag-chip--sim">' + (state.lang === 'zh' ? '含配套仿真模拟' : 'Simulation') + '</span>';
+    if (s.gameLevel) html += '<span class="tag-chip tag-chip--game">' + (state.lang === 'zh' ? '含游戏挑战关 ' : 'Game Level ') + esc(s.gameLevel.toUpperCase()) + '</span>';
     html += '</div>';
     html += '<h3 class="stage-title">' + esc(L(s.title)) + '</h3>';
     html += '<p class="stage-sub">' + esc(L(s.subtitle)) + '</p>';
@@ -427,11 +444,16 @@
       html += '<div class="logic-grid">';
       html += '<div class="code-card"><div class="panel-k">' + (state.lang === 'zh' ? '实现逻辑心智模型（无需死记语法）' : 'LOGIC MENTAL MODEL (NO BOILERPLATE)') + '</div><pre class="pseudo-pre">' + esc(L(s.logicPseudo)) + '</pre></div>';
       html += '<div class="try-card"><div class="panel-k">' + (state.lang === 'zh' ? '5 分钟零代码体验' : '5-MIN NO-CODE TRY') + '</div><p>' + esc(L(s.noCodeTry)) + '</p>';
+      html += '<div class="try-actions">';
       if (s.simulator) {
-        html += '<button type="button" class="btn btn--main" data-open-sim="' + esc(s.simulator) + '">' + (state.lang === 'zh' ? '打开配套交互动画 →' : 'Launch Interactive Simulator →') + '</button>';
+        html += '<button type="button" class="btn btn--main" data-open-sim="' + esc(s.simulator) + '">' + (state.lang === 'zh' ? '打开配套仿真模拟 →' : 'Launch Simulation →') + '</button>';
       } else {
         html += '<a class="btn btn--ghost" href="#projects">' + (state.lang === 'zh' ? '查看配套 AI 实战蓝图 →' : 'See AI Build Blueprints →') + '</a>';
       }
+      if (s.gameLevel) {
+        html += '<a class="btn btn--ghost" href="games/titles/agent-forge/?level=' + esc(s.gameLevel) + '">' + (state.lang === 'zh' ? '🎮 闯关游戏 ' + s.gameLevel.toUpperCase() + ' →' : '🎮 Play Level ' + s.gameLevel.toUpperCase() + ' →') + '</a>';
+      }
+      html += '</div>';
       html += '</div></div>';
     } else if (state.stageTab === 'videos') {
       html += '<div class="video-grid">';

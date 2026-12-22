@@ -1,0 +1,73 @@
+{
+  "updatedAt": "2026-12-22",
+  "hubTitle": {
+    "zh": "Agentrib AI 游戏工坊",
+    "en": "Agentrib AI Game Arcade"
+  },
+  "hubSubtitle": {
+    "zh": "在玩游戏的过程中吃透 AI Agent 底层逻辑，甚至亲手装配、调试并导出你自己的 AI。",
+    "en": "Learn how AI Agents work by playing — assemble, stress-test, and export your own working AI."
+  },
+  "games": [
+    {
+      "id": "agent-forge",
+      "status": "live",
+      "badge": { "zh": "首发上线 · 7 关 + 自由造 AI", "en": "LIVE · 7 Levels + Sandbox" },
+      "engine": "HTML5 / SVG / ESM",
+      "path": "titles/agent-forge/",
+      "stages": ["stage-00", "stage-01", "stage-02", "stage-03", "stage-04", "stage-05", "stage-07", "stage-08"],
+      "title": {
+        "zh": "Agent 装配工坊",
+        "en": "Agent Forge"
+      },
+      "tagline": {
+        "zh": "亲手装配工程模块造一只 AI，发车跑真假用例看翻车或三星通关，还能接入自己的 API Key 真模型试跑并导出蓝图。",
+        "en": "Assemble engineering blocks into an agent, run adversarial evals, test live with optional BYOK LLMs, and export your blueprint."
+      },
+      "features": {
+        "zh": ["7 关递进式翻车与通关", "离线即玩 + 可选 BYOK 真模型", "一键导出 AI 构建蓝图", "可下载 SVG 架构师战绩卡"],
+        "en": ["7 Progressive Eval Levels", "Offline + Optional BYOK Live LLM", "1-Click AI Blueprint Export", "Shareable SVG Architect Card"]
+      }
+    },
+    {
+      "id": "prompt-shield",
+      "status": "coming_soon",
+      "badge": { "zh": "即将上线", "en": "Coming Soon" },
+      "engine": "Interactive CTF",
+      "path": "",
+      "stages": ["stage-03", "stage-07"],
+      "title": {
+        "zh": "AI 攻防战：提示注入攻防",
+        "en": "Prompt Shield: Red vs Blue"
+      },
+      "tagline": {
+        "zh": "先扮演红队往网页与邮件里埋暗指令套出机密，再切换蓝队给 Agent 加装数据隔离与最小权限防线。",
+        "en": "Play red-team hacker sneaking hidden instructions into web pages, then switch to blue-team to harden guardrails."
+      },
+      "features": {
+        "zh": ["红队套话越权挑战", "蓝队防线实战加固", "覆盖 OWASP LLM 常见攻击"],
+        "en": ["Red-Team Injection Challenges", "Blue-Team Defense Hardening", "OWASP Agentic Security Patterns"]
+      }
+    },
+    {
+      "id": "agent-dispatch",
+      "status": "coming_soon",
+      "badge": { "zh": "规划中", "en": "Planned" },
+      "engine": "HTML5 Canvas 2D",
+      "path": "",
+      "stages": ["stage-00", "stage-04", "stage-08"],
+      "title": {
+        "zh": "AI 事务所危机调度",
+        "en": "Agent Dispatch Tycoon"
+      },
+      "tagline": {
+        "zh": "实时涌入多种业务工单，在 Token 预算与延迟红线下灵活调度固定脚本、单 Agent 与多智能体评审小队。",
+        "en": "Route live incoming tickets under strict token budgets and latency SLAs across scripts, single agents, and reviewer squads."
+      },
+      "features": {
+        "zh": ["实时 2D 经营调度", "成本与延迟压力权衡", "彻底悟透何时不该用 Agent"],
+        "en": ["Real-Time 2D Dispatch", "Cost vs Latency Trade-Offs", "Master When NOT to Use Agents"]
+      }
+    }
+  ]
+}

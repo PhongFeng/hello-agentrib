@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agentrib 游戏工坊｜玩游戏学 AI Agent 并亲手造出 AI</title>
+<meta name="description" content="在玩游戏的过程中学会 AI Agent 核心原理，亲手装配、调试、实跑并导出你自己的 AI。首发《Agent 装配工坊》，支持持续上线新游戏。">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Red+Hat+Display:wght@600;700&display=swap">
+<link rel="stylesheet" href="hub.css">
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('agentrib:theme');
+    if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+    var l = localStorage.getItem('agentrib:lang');
+    if (l === 'en' || l === 'zh') document.documentElement.lang = l === 'en' ? 'en' : 'zh-CN';
+  } catch (e) {}
+})();
+</script>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><div class="bg__grid"></div></div>
+
+<header class="nav">
+  <div class="nav__inner">
+    <div class="nav__brand-group">
+      <a class="logo" href="../" aria-label="Hello Agentrib">
+        <svg class="logo__svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path class="rib-primary" d="M24.5 9H34L18 55H8.5L24.5 9Z"/>
+          <path class="rib-primary" d="M35.7 17H42.3L45.6 26.5H32.4L35.7 17Z"/>
+          <path class="rib-core" d="M30.8 31.25H47.2L50.5 40.75H27.5L30.8 31.25Z"/>
+          <path class="rib-primary" d="M25.8 45.5H52.2L55.5 55H22.5L25.8 45.5Z"/>
+        </svg>
+        <span>Learn</span>
+      </a>
+      <span class="nav__sep">/</span>
+      <span class="nav__sub" id="hub-nav-sub">游戏工坊</span>
+    </div>
+
+    <div class="nav__actions">
+      <span class="star-pill" id="hub-star-pill">★ 0 / 21</span>
+      <a class="mini-btn" href="../" id="hub-back-btn">← 返回路线</a>
+      <button type="button" class="icon-btn" id="theme-toggle" aria-label="切换主题">
+        <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" id="lang-zh" class="on">中</button>
+        <button type="button" id="lang-en">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="kicker" id="hub-kicker">AGENTRIB AI GAME ARCADE · 可扩展互动游戏工坊</div>
+    <h1 id="hub-h1">玩游戏学 AI，亲手装配并造出你的 Agent。</h1>
+    <p id="hub-sub"></p>
+    <div class="hero__cta">
+      <a class="btn btn--main" href="titles/agent-forge/" id="cta-play">▶ 立即开玩《Agent 装配工坊》</a>
+      <a class="btn btn--ghost" href="titles/agent-forge/?mode=sandbox" id="cta-sandbox">⚡ 直接进「自由造 AI 沙盒」</a>
+      <button type="button" class="btn btn--ghost" id="cta-card">⬇ 下载架构师战绩卡 (SVG)</button>
+    </div>
+  </section>
+
+  <section class="game-grid" id="game-grid" aria-label="游戏列表"></section>
+
+  <section class="panel">
+    <div class="kicker">ACHIEVEMENTS · 已解锁架构师勋章</div>
+    <h2 id="badge-heading">闯关成就墙</h2>
+    <div class="badge-grid" id="badge-grid"></div>
+  </section>
+
+  <section class="panel">
+    <div class="kicker">PLUGGABLE CARTRIDGE ARCHITECTURE · 持续上线新游戏</div>
+    <h2 id="ext-heading">开放式游戏卡带架构（不绑定单一引擎）</h2>
+    <p style="margin:0;color:var(--fg-1);font-size:14px" id="ext-desc"></p>
+    <pre class="arch-pre">data/games.json                       # 注册一行元数据即自动上架大厅
+site-src/games/sdk.js                 # 全游戏共享：双主题/双语 · 存档 · BYOK真模型 · 战绩卡
+site-src/games/titles/
+  ├── agent-forge/                    # 游戏 01：原生 HTML5 + SVG + ESM（已上线）
+  └── &lt;your-next-game&gt;/index.html     # 未来新游戏：Canvas 2D / Phaser / PixiJS / Godot HTML5 均可直接插入</pre>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer__inner">
+    <span>© 2026 Agentrib · Hello Agentrib Game Arcade</span>
+    <div class="footer__links">
+      <a href="../" id="ft-learn">返回学习路线</a>
+      <a href="https://agentrib.com/">Agentrib</a>
+      <a href="https://space.bilibili.com/1652078084" target="_blank" rel="noopener noreferrer" id="ft-video">原创视频频道</a>
+      <a href="https://github.com/PhongFeng/hello-agentrib" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script src="sdk.js"></script>
+<script src="games-data.js"></script>
+<script src="hub.js"></script>
+</body>
+</html>

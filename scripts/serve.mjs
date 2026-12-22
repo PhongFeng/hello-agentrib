@@ -36,6 +36,16 @@ const server = http.createServer((req, res) => {
     res.end();
     return;
   }
+  if (reqPath === '/learn/game' || reqPath === '/learn/games') {
+    res.writeHead(301, { Location: '/learn/games/' });
+    res.end();
+    return;
+  }
+  if (reqPath === '/learn/games/titles/agent-forge') {
+    res.writeHead(301, { Location: '/learn/games/titles/agent-forge/' });
+    res.end();
+    return;
+  }
 
   let filePath = path.resolve(serveRoot, '.' + reqPath);
   if (!filePath.startsWith(serveRoot)) {

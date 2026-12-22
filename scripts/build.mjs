@@ -42,7 +42,7 @@ function pictureTag(relPrefix, name, alt) {
   ].join('\n');
 }
 
-function validateData({ roadmap, videos, projects, radar }) {
+function validateData({ roadmap, videos, projects, radar, games, agentForge }) {
   const stageIds = new Set(roadmap.stages.map((s) => s.id));
   if (roadmap.stages.length !== 9) {
     throw new Error(`Expected 9 stages in roadmap.json, found ${roadmap.stages.length}`);
@@ -64,14 +64,23 @@ function validateData({ roadmap, videos, projects, radar }) {
   if (!Array.isArray(radar.quadrants) || !Array.isArray(radar.feed)) {
     throw new Error('radar.json missing quadrants or feed array');
   }
+  for (const g of games.games || []) {
+    if (g.status === 'live') {
+      const entry = path.join(ROOT, 'site-src', 'games', g.path, 'index.html');
+      if (!fs.existsSync(entry)) throw new Error(`Live game ${g.id} missing entry: ${entry}`);
+    }
+  }
+  for (const glv of agentForge.levels || []) {
+    if (!stageIds.has(glv.stageRef)) throw new Error(`Game level ${glv.id} references unknown stage ${glv.stageRef}`);
+  }
 }
 
-function renderReadme({ roadmap, videos, projects, radar }) {
+function renderReadme({ roadmap, videos, projects, radar, games }) {
   const simNames = {
-    loop: '微模拟器 01 · 循环与报错自救',
-    context: '微模拟器 02 · 上下文压缩',
-    harness: '微模拟器 03 · Harness 权限门控',
-    multiagent: '微模拟器 04 · 多智能体 4 拓扑'
+    loop: '仿真模拟 01 · 循环与报错自救',
+    context: '仿真模拟 02 · 上下文压缩',
+    harness: '仿真模拟 03 · Harness 权限门控',
+    multiagent: '仿真模拟 04 · 多智能体 4 拓扑'
   };
 
   const stageRows = roadmap.stages.map((s) => {
@@ -81,9 +90,16 @@ function renderReadme({ roadmap, videos, projects, radar }) {
       return `[${lbl}](${v.url})`;
     }).join(' · ') || '—';
     const simLink = s.simulator
-      ? `[▶ 动画](${roadmap.meta.siteUrl}#simulators)`
-      : '—';
+      ? `[▶ 仿真](${roadmap.meta.siteUrl}#simulators)`
+      : (s.gameLevel ? `[🎮 闯关](${roadmap.meta.siteUrl}games/titles/agent-forge/?level=${s.gameLevel})` : '—');
     return `| **${s.index}** | [${s.title.zh}](docs/stages/${s.id}.md) | ${s.analogy.zh} | ${vidLinks} | ${simLink} |`;
+  }).join('\n');
+
+  const gameRows = (games.games || []).map((g) => {
+    const link = g.status === 'live'
+      ? `[▶ ${g.title.zh}](${roadmap.meta.siteUrl}games/${g.path})`
+      : `${g.title.zh}`;
+    return `| **${g.badge.zh}** | ${link} | ${g.tagline.zh} | \`${g.engine}\` |`;
   }).join('\n');
 
   const personaRows = roadmap.personas.map((p) => {
@@ -103,9 +119,10 @@ function renderReadme({ roadmap, videos, projects, radar }) {
 
 # Hello Agentrib · 零基础图解版 AI Agent 学习路线
 
-**少文字 · 重图解 · 玩动画 · 看视频 · 讲清实现逻辑 · 指挥 AI 交付上线**
+**少文字 · 重图解 · 玩仿真模拟与游戏 · 看视频 · 讲清实现逻辑 · 指挥 AI 交付上线**
 
 [![交互式学习站](https://img.shields.io/badge/交互式学习站-agentrib.com%2Flearn-C4410E?style=for-the-badge)](${roadmap.meta.siteUrl})
+[![互动游戏工坊](https://img.shields.io/badge/游戏工坊-Agent_Forge-0369A1?style=for-the-badge)](${roadmap.meta.siteUrl}games/)
 [![原创视频频道](https://img.shields.io/badge/原创视频频道-Agentrib-BE185D?style=for-the-badge)](${videos.originalChannel.url})
 [![路线图版本](https://img.shields.io/badge/Roadmap-v${roadmap.version}-0D7F5C?style=for-the-badge)](docs/radar/latest.md)
 
@@ -128,7 +145,8 @@ ${pictureTag('assets/diagrams/', 'roadmap-overview', 'Hello Agentrib 全景学�
 | :--- | :--- | :--- | :--- |
 ${personaRows}
 
-- 🌐 **最佳沉浸体验（推荐）**：直接打开 **[agentrib.com/learn/](${roadmap.meta.siteUrl})**，内置 **4 个可交互动画微模拟器**、一键勾选进度追踪、中英双语与纯白/纯黑双主题。
+- 🌐 **最佳沉浸体验（推荐）**：直接打开 **[agentrib.com/learn/](${roadmap.meta.siteUrl})**，内置 **4 个交互仿真模拟**、一键勾选进度追踪、中英双语与纯白/纯黑双主题。
+- 🎮 **边玩游戏边造 AI**：直达 **[Agentrib 游戏工坊](${roadmap.meta.siteUrl}games/)**，在《Agent 装配工坊》里闯 7 关装配模块造 AI，还能开启可选 BYOK 真模型自由试跑。
 - 🎬 **偏爱看视频学习**：直达 **[Agentrib 原创视频频道](${videos.originalChannel.url})** 或按下方表格一键跳转各阶段精选视频教程。
 
 ---
@@ -137,13 +155,13 @@ ${personaRows}
 
 点击任意阶段标题进入**独立图解页**（每页含高清双主题架构图 + Mermaid 逻辑图 + 10 行心智伪代码 + 避坑红黑榜 + 验收清单 + AI 私教抽查 Prompt）：
 
-| 阶段 | 专题图解页 | 一句话生活类比 | 视频精讲 | 交互动画 |
+| 阶段 | 专题图解页 | 一句话生活类比 | 视频精讲 | 仿真模拟 / 游戏 |
 | :---: | :--- | :--- | :---: | :---: |
 ${stageRows}
 
 ---
 
-## 4 个交互式逻辑微模拟器（免写代码直观看懂）
+## 4 个仿真模拟（免写代码直观看懂）
 
 在 **[agentrib.com/learn/#simulators](${roadmap.meta.siteUrl}#simulators)** 中可直接交互演练：
 
@@ -151,6 +169,16 @@ ${stageRows}
 2. **${simNames.context}** — 亲手把 50k 网页塞进上下文看模型如何“变笨”，再一键 Compaction 压缩恢复专注。
 3. **${simNames.harness}** — 热插拔 MCP 工具与 Skills 手册，亲身触发高危删除/推送时的 HITL 人工审批拦截门。
 4. **${simNames.multiagent}** — 一键对比 Single / Router / Supervisor / Evaluator-Optimizer 与“反面教材自由群聊”的成本与可靠性。
+
+---
+
+## 互动游戏工坊（边玩游戏边学会并制作 AI）
+
+> 可扩展多游戏卡带架构（[\`data/games.json\`](data/games.json) + \`site-src/games/titles/\`），支持持续上线原生 HTML5/SVG、Canvas 2D、Phaser 或 Godot HTML5 新游戏：[进入游戏大厅](${roadmap.meta.siteUrl}games/)。
+
+| 状态 | 游戏 | 玩法亮点 | 技术引擎 |
+| :---: | :--- | :--- | :---: |
+${gameRows}
 
 ---
 
@@ -338,6 +366,19 @@ ${feedRows}
 `;
 }
 
+function copyTreeWithCheck(srcDir, dstDir, checkOnly, diffs) {
+  for (const entry of fs.readdirSync(srcDir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+    const sPath = path.join(srcDir, entry.name);
+    const dPath = path.join(dstDir, entry.name);
+    if (entry.isDirectory()) {
+      copyTreeWithCheck(sPath, dPath, checkOnly, diffs);
+    } else {
+      const content = fs.readFileSync(sPath, 'utf8');
+      writeOrCheck(dPath, content, checkOnly, diffs);
+    }
+  }
+}
+
 export function buildAll({ checkOnly = false } = {}) {
   if (!checkOnly) {
     generateAllDiagrams();
@@ -346,7 +387,9 @@ export function buildAll({ checkOnly = false } = {}) {
     roadmap: readJson('data/roadmap.json'),
     videos: readJson('data/videos.json'),
     projects: readJson('data/projects.json'),
-    radar: readJson('data/radar.json')
+    radar: readJson('data/radar.json'),
+    games: readJson('data/games.json'),
+    agentForge: readJson('data/agent-forge.json')
   };
   validateData(bundle);
 
@@ -380,7 +423,14 @@ export function buildAll({ checkOnly = false } = {}) {
     const content = fs.readFileSync(path.join(srcDir, fname), 'utf8');
     writeOrCheck(path.join(siteDir, fname), content, checkOnly, diffs);
   }
-  const dataJs = `window.__HELLO_AGENTRIB_DATA__ = ${JSON.stringify(bundle, null, 2)};\n`;
+  const learnPayload = {
+    roadmap: bundle.roadmap,
+    videos: bundle.videos,
+    projects: bundle.projects,
+    radar: bundle.radar,
+    games: bundle.games
+  };
+  const dataJs = `window.__HELLO_AGENTRIB_DATA__ = ${JSON.stringify(learnPayload, null, 2)};\n`;
   writeOrCheck(path.join(siteDir, 'learn-data.js'), dataJs, checkOnly, diffs);
 
   const diagSrcDir = path.join(ROOT, 'assets', 'diagrams');
@@ -390,21 +440,31 @@ export function buildAll({ checkOnly = false } = {}) {
     writeOrCheck(path.join(siteDir, 'diagrams', file), svg, checkOnly, diffs);
   }
 
+  // 5. Multi-game Arcade bundle -> site/games/
+  copyTreeWithCheck(path.join(srcDir, 'games'), path.join(siteDir, 'games'), checkOnly, diffs);
+  const gamesDataJs = `window.__AGENTRIB_GAMES_DATA__ = ${JSON.stringify({ registry: bundle.games, agentForge: bundle.agentForge }, null, 2)};\n`;
+  writeOrCheck(path.join(siteDir, 'games', 'games-data.js'), gamesDataJs, checkOnly, diffs);
+
   if (checkOnly && diffs.length > 0) {
     console.error('SSOT check failed. Run `node scripts/build.mjs` to synchronize:');
     for (const d of diffs) console.error('  -', d);
     process.exit(1);
   }
 
-  return { stages: bundle.roadmap.stages.length, videos: bundle.videos.videos.length, diffs };
+  return {
+    stages: bundle.roadmap.stages.length,
+    videos: bundle.videos.videos.length,
+    games: bundle.games.games.length,
+    diffs
+  };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const checkOnly = process.argv.includes('--check');
   const res = buildAll({ checkOnly });
   if (checkOnly) {
-    console.log(`SSOT check passed (${res.stages} stages, ${res.videos} videos all in sync).`);
+    console.log(`SSOT check passed (${res.stages} stages, ${res.videos} videos, ${res.games} games all in sync).`);
   } else {
-    console.log(`Built README.md, docs/, and site/ (${res.stages} stages, ${res.videos} videos).`);
+    console.log(`Built README.md, docs/, site/, and site/games/ (${res.stages} stages, ${res.videos} videos, ${res.games} games).`);
   }
 }

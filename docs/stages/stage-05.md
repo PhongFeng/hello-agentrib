@@ -39,7 +39,7 @@ flowchart LR
 只有当前任务匹配时 -> 才把完整 SKILL.md 正文加载进上下文
 ```
 
-> 🧪 **5 分钟零代码体验**：零代码体验：在 Claude Desktop / Cursor / OpenClaw 的配置里挂载一个现成的 MCP（如文件系统或 Fetch），再切回「微模拟器 03」勾选不同的 MCP 与 Skill 组合，感受能力热插拔。
+> 🧪 **5 分钟零代码体验**：零代码体验：在 Claude Desktop / Cursor / OpenClaw 的配置里挂载一个现成的 MCP（如文件系统或 Fetch），再切回「仿真模拟 03」勾选不同的 MCP 与 Skill 组合，感受能力热插拔。
 
 ---
 

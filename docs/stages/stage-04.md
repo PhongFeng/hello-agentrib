@@ -43,7 +43,7 @@ flowchart TB
 交接规范：子 Agent 只回传“结构化摘要”，不传原始聊天记录
 ```
 
-> 🧪 **5 分钟零代码体验**：零代码体验：操作「微模拟器 04：Multi-Agent 拓扑对比动画」，一键切换 Single / Router / Supervisor / Evaluator-Optimizer，直观对比耗时、Token 消耗与出错概率。
+> 🧪 **5 分钟零代码体验**：零代码体验：操作「仿真模拟 04：Multi-Agent 拓扑对比演练」，一键切换 Single / Router / Supervisor / Evaluator-Optimizer，直观对比耗时、Token 消耗与出错概率。
 
 ---
 
@@ -67,7 +67,7 @@ flowchart TB
 ## 5. 验收自测 Checklist
 
 - [ ] 记住“能单不拆”原则，并能说出真正值得拆分多 Agent 的 3 个信号
-- [ ] 在微模拟器 04 中对比过 4 种编排拓扑的成本与可靠性差异
+- [ ] 在仿真模拟 04 中对比过 4 种编排拓扑的成本与可靠性差异
 - [ ] 明白为什么子 Agent 必须“隔离上下文、精简回报”
 
 ---

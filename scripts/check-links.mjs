@@ -38,9 +38,24 @@ function collectUrls() {
 function checkInternalIntegrity() {
   const errors = [];
   const roadmap = readJson('data/roadmap.json');
-  const required = ['README.md', 'docs/radar/latest.md', 'site/index.html', 'site/learn-data.js'];
+  const games = readJson('data/games.json');
+  const required = [
+    'README.md',
+    'docs/radar/latest.md',
+    'site/index.html',
+    'site/learn-data.js',
+    'site/games/index.html',
+    'site/games/sdk.js',
+    'site/games/games-data.js'
+  ];
   for (const rel of required) {
     if (!fs.existsSync(path.join(ROOT, rel))) errors.push(`Missing generated artifact: ${rel}`);
+  }
+  for (const g of games.games || []) {
+    if (g.status === 'live') {
+      const target = path.join(ROOT, 'site', 'games', g.path, 'index.html');
+      if (!fs.existsSync(target)) errors.push(`Missing live game entry: ${target}`);
+    }
   }
   for (const s of roadmap.stages) {
     const md = path.join(ROOT, 'docs', 'stages', `${s.id}.md`);

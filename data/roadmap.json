@@ -13,7 +13,7 @@
       "id": "foundation",
       "index": "01",
       "title": { "zh": "第一阶段 · 零基础看懂 Agent 底层逻辑", "en": "Phase 01 · Understand How Agents Think" },
-      "desc": { "zh": "不写一行代码，用生活类比、图解和动画吃透 Agent 的核心循环与上下文机制。", "en": "Zero boilerplate code — grasp the agent loop, tools, and context mechanics via diagrams and interactive animations." }
+      "desc": { "zh": "不写一行代码，用生活类比、图解和仿真模拟吃透 Agent 的核心循环与上下文机制。", "en": "Zero boilerplate code — grasp the agent loop, tools, and context mechanics via diagrams and interactive simulations." }
     },
     {
       "id": "architecture",
@@ -32,14 +32,14 @@
     {
       "id": "beginner",
       "label": { "zh": "完全零基础入门", "en": "Complete Beginner" },
-      "tagline": { "zh": "先看图、玩动画、看视频精讲，按生活类比从 0 建立完整认知", "en": "Start with analogies, visual schematics, interactive animations, and curated videos" },
+      "tagline": { "zh": "先看图、玩仿真模拟与游戏、看视频精讲，按生活类比从 0 建立完整认知", "en": "Start with analogies, visual schematics, simulations, games, and curated videos" },
       "duration": { "zh": "约 3–5 小时（碎片时间可看完）", "en": "~3–5 hours at your own pace" },
       "stageIds": ["stage-00", "stage-01", "stage-02", "stage-05", "stage-08"]
     },
     {
       "id": "visual",
-      "label": { "zh": "只看图解与动画懂原理", "en": "Visual & Logic Explorer" },
-      "tagline": { "zh": "跳过繁琐代码细节，直接玩转 4 个微模拟器吃透所有核心架构", "en": "Skip syntax memorization — master core mechanics through 4 interactive simulators" },
+      "label": { "zh": "只看图解与仿真模拟懂原理", "en": "Visual & Logic Explorer" },
+      "tagline": { "zh": "跳过繁琐代码细节，直接玩转 4 个仿真模拟吃透所有核心架构", "en": "Skip syntax memorization — master core mechanics through 4 interactive simulations" },
       "duration": { "zh": "约 45 分钟速通核心机制", "en": "~45 min visual fast-track" },
       "stageIds": ["stage-01", "stage-02", "stage-03", "stage-04", "stage-05"]
     },
@@ -78,6 +78,7 @@
       },
       "diagram": "00-spectrum",
       "simulator": null,
+      "gameLevel": "g1",
       "mermaid": "flowchart LR\n  Q[\"任务步骤是否固定?\"] -->|\"是：流程确定\"| W[\"普通脚本 / Workflow<br/>低成本 · 稳定可控\"]\n  Q -->|\"否：需按反馈动态决策\"| A[\"单 Agent 循环<br/>模型 + 工具 + 验证\"]\n  A -->|\"单上下文装不下或需强隔离\"| M[\"多 Agent 协作<br/>路由 / 主管分工\"]",
       "noCodeTry": {
         "zh": "零代码体验：把同一件任务（如“帮我查明天去上海的高铁并对比价格”）分别交给普通聊天模式和开启联网搜索模式的 AI，观察后者如何自己拆步、查询并修正结果。",
@@ -137,10 +138,11 @@
       },
       "diagram": "01-agent-loop",
       "simulator": "loop",
+      "gameLevel": "g2",
       "mermaid": "sequenceDiagram\n  participant U as 用户目标\n  participant M as 模型大脑 (LLM)\n  participant H as 运行时校验 (Schema)\n  participant T as 外部工具 (API/文件)\n  U->>M: 提出任务\n  loop 直到完成或达步数上限\n    M->>H: 输出工具调用 JSON\n    alt 参数不合法\n      H-->>M: 返回明确错误提示(自动纠错)\n    else 参数合法\n      H->>T: 执行工具\n      T-->>M: 返回精简观测结果\n    end\n  end\n  M-->>U: 输出最终答案",
       "noCodeTry": {
-        "zh": "零代码体验：直接玩本页的「微模拟器 01：Agent Loop 步进动画」，切换“实习生类比”与“JSON 协议”双视角，观察参数填错时如何触发自救闭环。",
-        "en": "No-code try: Step through Simulator 01 below in both Analogy View and Protocol View, including the malformed-argument recovery branch."
+        "zh": "零代码体验：直接玩本页的「仿真模拟 01：Agent Loop 步进演练」，切换“实习生类比”与“JSON 协议”双视角，观察参数填错时如何触发自救闭环。",
+        "en": "No-code try: Step through Simulation 01 below in both Analogy View and Protocol View, including the malformed-argument recovery branch."
       },
       "logicPseudo": {
         "zh": "步数 = 0\n当 步数 < 最大步数(例如 10):\n    回复 = 询问大模型(当前上下文, 可用工具说明书)\n    如果 回复不需要调用工具 -> 直接交付最终答案\n    检查参数是否符合工具 Schema:\n        不合法 -> 把错误原因写回上下文，让模型下一轮改正\n        合法 -> 执行工具，截取关键结果写回上下文\n    步数 += 1",
@@ -158,7 +160,7 @@
       ],
       "checklist": [
         { "id": "s1-1", "text": { "zh": "理解“模型发出请求 → 宿主执行工具 → 结果回填”的三段接力机制", "en": "Understand the 3-part relay: model requests → runtime executes → observation returns" } },
-        { "id": "s1-2", "text": { "zh": "玩通微模拟器 01 的正常分支与参数报错自救分支", "en": "Complete both the happy path and error-recovery path in Simulator 01" } },
+        { "id": "s1-2", "text": { "zh": "玩通仿真模拟 01 的正常分支与参数报错自救分支", "en": "Complete both the happy path and error-recovery path in Simulation 01" } },
         { "id": "s1-3", "text": { "zh": "明白为什么必须设置步数上限和精简工具返回内容", "en": "Know why max-step bounds and concise tool outputs are mandatory" } }
       ],
       "aiTutorPrompt": {
@@ -196,10 +198,11 @@
       },
       "diagram": "02-context-memory",
       "simulator": "context",
+      "gameLevel": "g3",
       "mermaid": "flowchart TB\n  CTX[\"有限的 Context 工作台\"]\n  P1[\"固定前缀 (可命中 Prompt Cache)<br/>系统指令 + 工具定义\"] --> CTX\n  P2[\"热状态 (精简保留)<br/>目标 + 压缩后的历史摘要\"] --> CTX\n  P3[\"冷知识库 / 长期记忆 (按需检索)<br/>RAG 片段 / 跨会话偏好\"] -.->|\"渐进式按需加载\"| CTX\n  RAW[\"原始超长日志 / 整页 HTML\"] -->|\"❌ 禁止直接塞入 → 先裁剪/摘要\"| P2",
       "noCodeTry": {
-        "zh": "零代码体验：使用「微模拟器 02：Context 膨胀与压缩动画」，先连续注入原始网页和报错日志把上下文撑红，再点击“渐进加载 + Compaction”观察 Token 占比与推理专注度如何瞬间恢复。",
-        "en": "No-code try: Run Simulator 02 below — flood the context bar with raw tool dumps until it turns red, then apply Progressive Disclosure & Compaction."
+        "zh": "零代码体验：使用「仿真模拟 02：Context 膨胀与压缩演练」，先连续注入原始网页和报错日志把上下文撑红，再点击“渐进加载 + Compaction”观察 Token 占比与推理专注度如何瞬间恢复。",
+        "en": "No-code try: Run Simulation 02 below — flood the context bar with raw tool dumps until it turns red, then apply Progressive Disclosure & Compaction."
       },
       "logicPseudo": {
         "zh": "固定不动的内容放最前面 -> 命中 Prompt Cache（省 70%+ 成本）\n每次工具返回超长内容 -> 只保留摘要或前 50 行，全文存临时文件\n当上下文占用 > 70%:\n    把旧的试错日志压缩成 5 条“已验证结论”\n跨会话偏好 -> 写入独立记忆文件，下次按需检索",
@@ -218,7 +221,7 @@
       "checklist": [
         { "id": "s2-1", "text": { "zh": "理解什么是“上下文腐烂（Context Rot）”以及它为什么会让大模型变笨", "en": "Understand Context Rot and why larger prompts can reduce accuracy" } },
         { "id": "s2-2", "text": { "zh": "能说清 Context、短期记忆、长期记忆（RAG/Memory）三者的分工", "en": "Can distinguish Context Window, working memory, and persistent external memory" } },
-        { "id": "s2-3", "text": { "zh": "在微模拟器 02 中体验过 Compaction 压缩与渐进式披露的效果", "en": "Tested Compaction and Progressive Disclosure inside Simulator 02" } }
+        { "id": "s2-3", "text": { "zh": "在仿真模拟 02 中体验过 Compaction 压缩与渐进式披露的效果", "en": "Tested Compaction and Progressive Disclosure inside Simulation 02" } }
       ],
       "aiTutorPrompt": {
         "zh": "请用“整理书桌”的比喻考考我：一个长程调研 Agent 跑了 20 轮后开始胡言乱语、忘记最初目标，可能发生了什么？我该按哪 3 步做上下文工程优化？",
@@ -254,10 +257,11 @@
       },
       "diagram": "03-agent-harness",
       "simulator": "harness",
+      "gameLevel": "g4",
       "mermaid": "flowchart TB\n  IN[\"用户指令 / 消息入口 (CLI · Web · IM)\"] --> H\n  subgraph H[\"Agent Harness 确定性外壳\"]\n    direction TB\n    CTX[\"上下文管理 & Compaction\"] --> LLM[\"模型大脑 (LLM)\"]\n    LLM --> GATE{\"权限门控 / HITL 审批\"}\n    GATE -->|\"低风险只读\"| SBX[\"沙箱隔离执行<br/>文件 · 终端 · API\"]\n    GATE -->|\"高风险写/删/外发\"| ASK[\"人工确认弹窗\"]\n    ASK -->|\"批准\"| SBX\n    SBX --> LOG[\"状态持久化 & Trace 黑匣子\"]\n    LOG --> CTX\n  end",
       "noCodeTry": {
-        "zh": "零代码体验：试玩「微模拟器 03：Harness 挂载与权限门控」，切换只读与高危操作，亲眼看 Harness 如何在危险动作前弹出人工确认门；再安装体验 Claude Code 或 OpenClaw 观察其工作流。",
-        "en": "No-code try: Play with Simulator 03 below to trigger a destructive command and watch the HITL permission gate intercept it before sandbox execution."
+        "zh": "零代码体验：试玩「仿真模拟 03：Harness 挂载与权限门控」，切换只读与高危操作，亲眼看 Harness 如何在危险动作前弹出人工确认门；再安装体验 Claude Code 或 OpenClaw 观察其工作流。",
+        "en": "No-code try: Play with Simulation 03 below to trigger a destructive command and watch the HITL permission gate intercept it before sandbox execution."
       },
       "logicPseudo": {
         "zh": "收到任务 -> 载入项目规则文件(AGENTS.md / CLAUDE.md)\n每当模型想调用工具:\n    查权限表:\n        只读动作(读文件/搜索) -> 自动放行\n        高危动作(删文件/推代码/发消息) -> 暂停并弹出人工审批\n    在隔离沙箱中执行 -> 记录完整 Trace 日志\n    若测试失败 -> 自动把失败日志喂回模型继续修",
@@ -276,7 +280,7 @@
       "checklist": [
         { "id": "s3-1", "text": { "zh": "能说出 Agent Harness 负责的至少 4 个核心模块（如权限门控、沙箱、状态、压缩）", "en": "Can name at least 4 responsibilities of an Agent Harness" } },
         { "id": "s3-2", "text": { "zh": "理解编码类 Harness（Claude Code/Codex）与个人常驻类（OpenClaw）的场景差异", "en": "Understand coding harnesses vs. local-first personal agent harnesses" } },
-        { "id": "s3-3", "text": { "zh": "在微模拟器 03 中触发并观察过一次高危命令的人工拦截", "en": "Triggered and inspected an HITL gate interception in Simulator 03" } }
+        { "id": "s3-3", "text": { "zh": "在仿真模拟 03 中触发并观察过一次高危命令的人工拦截", "en": "Triggered and inspected an HITL gate interception in Simulation 03" } }
       ],
       "aiTutorPrompt": {
         "zh": "假设我要给自己的电脑做一个“自动整理下载文件夹和报销发票”的本地 Agent。请你用 Harness 的视角拷问我：必须设计哪几道权限红线和失败恢复机制？",
@@ -314,10 +318,11 @@
       },
       "diagram": "04-multi-agent",
       "simulator": "multiagent",
+      "gameLevel": "g5",
       "mermaid": "flowchart TB\n  U[\"复杂目标\"] --> S[\"主管 / 路由器 (Supervisor)\"]\n  S -->|\"只传精简子任务\"| W1[\"执行子 Agent A<br/>(独立上下文)\"]\n  S -->|\"并行派发\"| W2[\"执行子 Agent B<br/>(独立上下文)\"]\n  W1 & W2 -->|\"只交回结构化结论\"| R[\"独立评审员 (Reviewer)\"]\n  R -->|\"不通过：附具体问题打回\"| S\n  R -->|\"通过\"| OUT[\"交付最终成果\"]",
       "noCodeTry": {
-        "zh": "零代码体验：操作「微模拟器 04：Multi-Agent 拓扑对比动画」，一键切换 Single / Router / Supervisor / Evaluator-Optimizer，直观对比耗时、Token 消耗与出错概率。",
-        "en": "No-code try: Toggle between Single, Router, Supervisor, and Evaluator-Optimizer inside Simulator 04 to compare latency, token cost, and error rates visually."
+        "zh": "零代码体验：操作「仿真模拟 04：Multi-Agent 拓扑对比演练」，一键切换 Single / Router / Supervisor / Evaluator-Optimizer，直观对比耗时、Token 消耗与出错概率。",
+        "en": "No-code try: Toggle between Single, Router, Supervisor, and Evaluator-Optimizer inside Simulation 04 to compare latency, token cost, and error rates visually."
       },
       "logicPseudo": {
         "zh": "默认先用单 Agent 验证需求\n只有遇到以下信号才拆分:\n    1. 搜索/探索日志太长，会污染主决策上下文 -> 派只读调研子 Agent\n    2. 有 3+ 个互不依赖的切片任务 -> 并行派单再汇总\n    3. 产出质量必须严格把关 -> 加一个只负责挑刺的独立 Reviewer\n交接规范：子 Agent 只回传“结构化摘要”，不传原始聊天记录",
@@ -335,7 +340,7 @@
       ],
       "checklist": [
         { "id": "s4-1", "text": { "zh": "记住“能单不拆”原则，并能说出真正值得拆分多 Agent 的 3 个信号", "en": "Know the single-agent-first rule and the 3 valid reasons to split" } },
-        { "id": "s4-2", "text": { "zh": "在微模拟器 04 中对比过 4 种编排拓扑的成本与可靠性差异", "en": "Compared all 4 topologies in Simulator 04" } },
+        { "id": "s4-2", "text": { "zh": "在仿真模拟 04 中对比过 4 种编排拓扑的成本与可靠性差异", "en": "Compared all 4 topologies in Simulation 04" } },
         { "id": "s4-3", "text": { "zh": "明白为什么子 Agent 必须“隔离上下文、精简回报”", "en": "Understand why subagents must isolate noise and return structured summaries" } }
       ],
       "aiTutorPrompt": {
@@ -373,10 +378,11 @@
       },
       "diagram": "05-protocols-skills",
       "simulator": "harness",
+      "gameLevel": "g6",
       "mermaid": "flowchart LR\n  SK[\"Skills 知识手册 (SKILL.md)<br/>按需加载工作流 SOP\"] -.->|\"教它怎么做\"| HOST[\"Agent 宿主 (Harness)\"]\n  HOST <-->|\"MCP 协议 (USB-C 标准)\"| T1[\"本地文件 / 数据库 / GitHub\"]\n  HOST <-->|\"MCP Apps\"| UI[\"交互式小组件 UI\"]\n  HOST <-->|\"A2A 协议 (Agent Card)\"| PEER[\"外部专业 Agent\"]",
       "noCodeTry": {
-        "zh": "零代码体验：在 Claude Desktop / Cursor / OpenClaw 的配置里挂载一个现成的 MCP（如文件系统或 Fetch），再切回「微模拟器 03」勾选不同的 MCP 与 Skill 组合，感受能力热插拔。",
-        "en": "No-code try: Enable one ready-made MCP server in Claude Desktop/Cursor, or toggle MCPs and Skills on/off inside Simulator 03 to see progressive capability discovery."
+        "zh": "零代码体验：在 Claude Desktop / Cursor / OpenClaw 的配置里挂载一个现成的 MCP（如文件系统或 Fetch），再切回「仿真模拟 03」勾选不同的 MCP 与 Skill 组合，感受能力热插拔。",
+        "en": "No-code try: Enable one ready-made MCP server in Claude Desktop/Cursor, or toggle MCPs and Skills on/off inside Simulation 03 to see progressive capability discovery."
       },
       "logicPseudo": {
         "zh": "需要给 Agent 接外部数据源/API -> 优先找现成 MCP Server（不要手写胶水）\n发现 Agent 老是忘掉某套团队规范/步骤 -> 写成一份 SKILL.md 技能包\n启动时只向模型展示技能的“标题+一句话简介”\n只有当前任务匹配时 -> 才把完整 SKILL.md 正文加载进上下文",
@@ -491,6 +497,7 @@
       },
       "diagram": "07-eval-safety",
       "simulator": null,
+      "gameLevel": "g7",
       "mermaid": "flowchart TB\n  CASE[\"20-50 道真实业务考题 (Golden Eval Set)\"] --> RUN[\"运行 Agent\"]\n  RUN --> TRACE[\"全链路黑匣子 (Trace)<br/>每步耗时 · Token · 工具入参\"]\n  TRACE --> JUDGE{\"双轨验收打分\"}\n  JUDGE -->|\"规则断言 (格式/工具/状态)\"| SCORE[\"通过率 & 成本趋势看板\"]\n  JUDGE -->|\"LLM-as-a-Judge (语义质量)\"| SCORE\n  SCORE -->|\"不达标：定位失败步骤\"| FIX[\"定向优化工具 / 上下文 / 护栏\"]\n  FIX --> RUN",
       "noCodeTry": {
         "zh": "零代码体验：拿一张表格写下你最在意的 10 个真实问题（其中 3 个故意刁难或数据缺失）和理想答案要点——这就是你人生第一份高价值 Agent Eval 考卷！",
@@ -550,6 +557,7 @@
       },
       "diagram": "08-production-ship",
       "simulator": null,
+      "gameLevel": "g7",
       "mermaid": "flowchart LR\n  SPEC[\"1. 写清一页逻辑蓝图<br/>目标 · 边界 · 验收题\"] --> AI[\"2. 指挥 AI 编程助手构建<br/>(Claude Code / Cursor)\"]\n  AI --> VERIFY[\"3. 跑验收清单与 Eval 考卷\"]\n  VERIFY -->|\"不通过：贴日志让 AI 修\"| AI\n  VERIFY -->|\"通过\"| RAIL[\"4. 加生产保险上线<br/>预算上限 · 超时 · 日志 · HITL\"]",
       "noCodeTry": {
         "zh": "实战一步到位：直接跳到下方「6 级逻辑驱动实战阶梯」，挑一个你最感兴趣的 Level，复制它的「指挥 AI 构建 Prompt」发给你的 AI 编程工具，照着验收清单亲手跑通上线！",

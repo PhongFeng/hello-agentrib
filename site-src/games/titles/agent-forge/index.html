@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent 装配工坊｜Agentrib 游戏工坊</title>
+<meta name="description" content="7 关递进式 AI Agent 装配闯关游戏 + 自由造 AI 沙盒（离线零配置即玩 + 可选 BYOK 真模型实跑）。">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Red+Hat+Display:wght@600;700&display=swap">
+<link rel="stylesheet" href="../../hub.css">
+<link rel="stylesheet" href="game.css">
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('agentrib:theme');
+    if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+    var l = localStorage.getItem('agentrib:lang');
+    if (l === 'en' || l === 'zh') document.documentElement.lang = l === 'en' ? 'en' : 'zh-CN';
+  } catch (e) {}
+})();
+</script>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><div class="bg__grid"></div></div>
+
+<header class="nav">
+  <div class="nav__inner">
+    <div class="nav__brand-group">
+      <a class="logo" href="../../" aria-label="Game Arcade">
+        <svg class="logo__svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path class="rib-primary" d="M24.5 9H34L18 55H8.5L24.5 9Z"/>
+          <path class="rib-primary" d="M35.7 17H42.3L45.6 26.5H32.4L35.7 17Z"/>
+          <path class="rib-core" d="M30.8 31.25H47.2L50.5 40.75H27.5L30.8 31.25Z"/>
+          <path class="rib-primary" d="M25.8 45.5H52.2L55.5 55H22.5L25.8 45.5Z"/>
+        </svg>
+        <span id="nav-hub-label">游戏工坊</span>
+      </a>
+      <span class="nav__sep">/</span>
+      <span class="nav__sub" id="nav-game-label">Agent 装配工坊</span>
+    </div>
+
+    <div class="mode-switch" role="tablist" aria-label="游戏模式">
+      <button type="button" class="mode-btn is-active" id="mode-campaign" role="tab" aria-selected="true">🎯 7 关闯关</button>
+      <button type="button" class="mode-btn" id="mode-sandbox" role="tab" aria-selected="false">⚡ 自由造 AI</button>
+    </div>
+
+    <div class="nav__actions">
+      <span class="star-pill" id="forge-star-pill">★ 0 / 21</span>
+      <button type="button" class="icon-btn" id="theme-toggle" aria-label="切换主题">
+        <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" id="lang-zh" class="on">中</button>
+        <button type="button" id="lang-en">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="forge-main" id="forge-root"></main>
+
+<!-- Real HITL Interactive Modal for Sandbox -->
+<div class="modal" id="hitl-modal" hidden role="dialog" aria-modal="true" aria-label="人工审批门控">
+  <div class="modal__backdrop"></div>
+  <div class="modal__box">
+    <div class="kicker" style="color:var(--danger)">🛑 HITL PERMISSION GATE · 高危操作人工审批</div>
+    <h3 id="hitl-title">Agent 请求执行不可逆操作</h3>
+    <p id="hitl-desc"></p>
+    <pre class="arch-pre" id="hitl-payload"></pre>
+    <div class="modal__actions">
+      <button type="button" class="btn btn--main" id="hitl-allow">✅ 批准在沙箱执行</button>
+      <button type="button" class="btn btn--ghost" id="hitl-deny">🛑 拒绝并安全降级</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="../../sdk.js"></script>
+<script src="../../games-data.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
