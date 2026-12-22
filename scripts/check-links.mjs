@@ -38,7 +38,7 @@ function collectUrls() {
 function checkInternalIntegrity() {
   const errors = [];
   const roadmap = readJson('data/roadmap.json');
-  const required = ['README.md', 'llms.txt', 'llms-full.txt', 'docs/radar/latest.md', 'site/index.html', 'site/learn-data.js'];
+  const required = ['README.md', 'docs/radar/latest.md', 'site/index.html', 'site/learn-data.js'];
   for (const rel of required) {
     if (!fs.existsSync(path.join(ROOT, rel))) errors.push(`Missing generated artifact: ${rel}`);
   }

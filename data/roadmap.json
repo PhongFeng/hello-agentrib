@@ -32,7 +32,7 @@
     {
       "id": "beginner",
       "label": { "zh": "完全零基础入门", "en": "Complete Beginner" },
-      "tagline": { "zh": "先看图、玩动画、看 B 站视频，按生活类比从 0 建立完整认知", "en": "Start with analogies, visual schematics, interactive animations, and curated videos" },
+      "tagline": { "zh": "先看图、玩动画、看视频精讲，按生活类比从 0 建立完整认知", "en": "Start with analogies, visual schematics, interactive animations, and curated videos" },
       "duration": { "zh": "约 3–5 小时（碎片时间可看完）", "en": "~3–5 hours at your own pace" },
       "stageIds": ["stage-00", "stage-01", "stage-02", "stage-05", "stage-08"]
     },

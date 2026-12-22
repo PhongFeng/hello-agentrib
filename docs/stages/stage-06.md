@@ -46,11 +46,10 @@ flowchart LR
 
 ---
 
-## 3. 精选视频精讲（B 站 + YouTube 双轨）
+## 3. 精选视频讲解
 
 | 平台 | 视频 / 频道 | 创作者 | 时长 | 核心收获 |
 | :--- | :--- | :--- | :---: | :--- |
-| **Bilibili 中文** | [Browser Use 与 Computer Use 实操演示：让 AI 自己操作网页和电脑](https://search.bilibili.com/all?keyword=browser-use%20Computer%20Use%20Agent%20%E6%BC%94%E7%A4%BA&order=click) | B 站高播精选 | 约 15–30 分钟 | 通过真实录屏演示直观理解网页元素标注、视觉点击和异常接管机制。 |
 | **YouTube** | [Computer Use 与浏览器 Agent 官方演示合集](https://www.youtube.com/@anthropic-ai/search?query=computer%20use) | Anthropic / Browser Use | 约 10–20 分钟 | 查看一手官方演示与边界说明，理解哪些操作适合 GUI 自动化、哪些必须走人工确认。 |
 
 ---

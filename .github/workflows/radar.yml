@@ -42,7 +42,7 @@ jobs:
             本 PR 由 `.github/workflows/radar.yml` 自动生成，拉取了核心 Agent Harness / 协议仓库最新 Releases 与官方技术博客动态，并已同步刷新：
             - `data/radar.json`
             - `docs/radar/latest.md`
-            - `README.md`、`llms.txt`、`llms-full.txt`
+            - `README.md`
             - `site/` 交互式学习站产物
 
             确认无误后直接合并即可。

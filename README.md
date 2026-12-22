@@ -5,9 +5,8 @@
 **少文字 · 重图解 · 玩动画 · 看视频 · 讲清实现逻辑 · 指挥 AI 交付上线**
 
 [![交互式学习站](https://img.shields.io/badge/交互式学习站-agentrib.com%2Flearn-C4410E?style=for-the-badge)](https://agentrib.com/learn/)
-[![B站官方频道](https://img.shields.io/badge/B站原创频道-Agentrib-BE185D?style=for-the-badge)](https://space.bilibili.com/1652078084)
+[![原创视频频道](https://img.shields.io/badge/原创视频频道-Agentrib-BE185D?style=for-the-badge)](https://space.bilibili.com/1652078084)
 [![路线图版本](https://img.shields.io/badge/Roadmap-v2026.Q4-0D7F5C?style=for-the-badge)](docs/radar/latest.md)
-[![llms.txt](https://img.shields.io/badge/AI_Ready-llms.txt-0369A1?style=for-the-badge)](llms.txt)
 
 <p>
   面向 <strong>零基础与 AI 协作开发时代</strong> 打造的视觉化 AI Agent 学习路线。<br/>
@@ -30,13 +29,12 @@
 
 | 你的定位 | 推荐学习方式 | 建议路径 | 预计投入 |
 | :--- | :--- | :--- | :--- |
-| **完全零基础入门** | 先看图、玩动画、看 B 站视频，按生活类比从 0 建立完整认知 | `S00` → `S01` → `S02` → `S05` → `S08` | 约 3–5 小时（碎片时间可看完） |
+| **完全零基础入门** | 先看图、玩动画、看视频精讲，按生活类比从 0 建立完整认知 | `S00` → `S01` → `S02` → `S05` → `S08` | 约 3–5 小时（碎片时间可看完） |
 | **只看图解与动画懂原理** | 跳过繁琐代码细节，直接玩转 4 个微模拟器吃透所有核心架构 | `S01` → `S02` → `S03` → `S04` → `S05` | 约 45 分钟速通核心机制 |
 | **想指挥 AI 做出靠谱项目** | 重点看 Harness、红黑避坑榜、Eval 验收，复制 Prompt 让 AI 帮你建 | `S03` → `S04` → `S06` → `S07` → `S08` | 约 1 周末跑通 1 个可上线项目 |
 
 - 🌐 **最佳沉浸体验（推荐）**：直接打开 **[agentrib.com/learn/](https://agentrib.com/learn/)**，内置 **4 个可交互动画微模拟器**、一键勾选进度追踪、中英双语与纯白/纯黑双主题。
-- 🎬 **偏爱看视频学习**：直达 **[Agentrib 官方 B 站频道](https://space.bilibili.com/1652078084)** 或按下方表格一键跳转各阶段 B 站 / YouTube 精选教程。
-- 🤖 **让你的 AI 当私教**：将本仓库的 [`llms.txt`](llms.txt) 或 [`llms-full.txt`](llms-full.txt) 喂给 Claude / ChatGPT / Cursor，即可随时随堂抽查。
+- 🎬 **偏爱看视频学习**：直达 **[Agentrib 原创视频频道](https://space.bilibili.com/1652078084)** 或按下方表格一键跳转各阶段精选视频教程。
 
 ---
 
@@ -46,15 +44,15 @@
 
 | 阶段 | 专题图解页 | 一句话生活类比 | 视频精讲 | 交互动画 |
 | :---: | :--- | :--- | :---: | :---: |
-| **00** | [认识 Agent：什么时候该用、什么时候别用](docs/stages/stage-00.md) | Chatbot 是只动嘴的顾问，Workflow 是按固定清单干活的流水线，Agent 则是能自己查资料、点工具、看结果再决定下一步的实习生。 | [B站](https://space.bilibili.com/1652078084) · [YouTube](https://www.youtube.com/watch?v=EWvNQjAaOHw) | — |
-| **01** | [Agent 的心跳：循环与工具调用（Tool Use）](docs/stages/stage-01.md) | 大模型本身像被关在玻璃房里的天才，Tool Schema 就是递进去的“点单表格”——填对格式，房外程序就帮它查天气、算账或改文件，再把结果递回玻璃房。 | [B站](https://search.bilibili.com/all?keyword=AI%20Agent%20Function%20Calling%20ReAct%20%E5%8E%9F%E7%90%86&order=click) · [YouTube](https://www.youtube.com/@anthropic-ai/search?query=agents) | [▶ 动画](https://agentrib.com/learn/#simulators) |
-| **02** | [上下文工程与记忆：为什么聊久了 AI 会变笨？](docs/stages/stage-02.md) | Context 窗口是办公桌桌面（面积有限，堆满废纸就找不到重点），短期记忆是便签，长期记忆是带目录的档案柜（按需抽出，不用全摊桌上）。 | [B站](https://search.bilibili.com/all?keyword=Context%20Engineering%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B%20Agent%20Memory&order=click) · [YouTube](https://www.youtube.com/@aiDotEngineer/search?query=context%20engineering) | [▶ 动画](https://agentrib.com/learn/#simulators) |
-| **03** | [现代 Agent 外壳（Harness）：拆解 Claude Code 与 OpenClaw](docs/stages/stage-03.md) | 大模型是 F1 赛车的发动机，Agent Harness 就是整车底盘、方向盘、刹车、防滚架和仪表盘——没有外壳，裸发动机根本上不了路。 | [B站](https://search.bilibili.com/all?keyword=Claude%20Code%20OpenClaw%20%E6%95%99%E7%A8%8B%20%E6%9E%B6%E6%9E%84&order=click) · [YouTube](https://www.youtube.com/watch?v=Ghu6Od2nCuA) | [▶ 动画](https://agentrib.com/learn/#simulators) |
-| **04** | [多智能体协作（Multi-Agent）：分工不是开群闲聊](docs/stages/stage-04.md) | 好的多智能体像医院分诊台（导诊分流 → 专科医生并行检查 → 主任汇总），坏的多智能体像拉 8 个人进微信群反复“好的收到辛苦了”。 | [B站](https://search.bilibili.com/all?keyword=Multi-Agent%20%E5%A4%9A%E6%99%BA%E8%83%BD%E4%BD%93%20%E5%8D%8F%E4%BD%9C%20%E6%9E%B6%E6%9E%84&order=click) · [YouTube](https://www.youtube.com/@HungyiLeeNTU/search?query=Agent) | [▶ 动画](https://agentrib.com/learn/#simulators) |
-| **05** | [协议与能力打包：MCP、Skills 与 A2A](docs/stages/stage-05.md) | MCP 是 AI 世界的 USB-C 通用接口（插上就能连数据库/飞书/GitHub）；Skills 是给员工的岗位 SOP 手册（教它怎么把活干漂亮）；A2A 是不同公司 Agent 之间互通的标准化外交邮件。 | [B站](https://search.bilibili.com/all?keyword=MCP%20%E5%8D%8F%E8%AE%AE%20Agent%20Skills%20%E5%8E%9F%E7%90%86&order=click) · [YouTube](https://www.youtube.com/watch?v=dyt-bhxrrbk) | [▶ 动画](https://agentrib.com/learn/#simulators) |
-| **06** | [浏览器与电脑操控（Browser & Computer Use）](docs/stages/stage-06.md) | API 像走员工内部通道（快且稳），Browser/Computer Use 像雇一名操作员盯着屏幕点鼠标——万不得已才点屏幕，而且绝不能把支付密码直接交给它。 | [B站](https://search.bilibili.com/all?keyword=browser-use%20Computer%20Use%20Agent%20%E6%BC%94%E7%A4%BA&order=click) · [YouTube](https://www.youtube.com/@anthropic-ai/search?query=computer%20use) | — |
-| **07** | [评测、追踪与安全：从 Demo 走向靠谱的关键](docs/stages/stage-07.md) | Trace 是飞机黑匣子（出事能回放每一秒），Eval 是驾照考题库（每次改动先过考卷再上路），Safety 是防诈骗防火墙（防网页藏暗指令拐跑 AI）。 | [B站](https://search.bilibili.com/all?keyword=AI%20Agent%20Eval%20%E8%AF%84%E6%B5%8B%20Prompt%20Injection%20%E5%AE%89%E5%85%A8&order=click) · [YouTube](https://www.youtube.com/@aiDotEngineer/search?query=evals) | — |
-| **08** | [指挥 AI 交付上线：从架构蓝图到真实产品](docs/stages/stage-08.md) | 在 AI 编程时代，你不再是逐块搬砖的泥瓦匠，而是拿着施工蓝图和验收标准的建筑总师：讲清逻辑、划清红线、让 AI 施工、按清单验收。 | [B站](https://search.bilibili.com/all?keyword=AI%20Agent%20%E4%BB%8E0%E5%88%B01%20%E5%AE%9E%E6%88%98%20%E4%B8%8A%E7%BA%BF&order=click) | — |
+| **00** | [认识 Agent：什么时候该用、什么时候别用](docs/stages/stage-00.md) | Chatbot 是只动嘴的顾问，Workflow 是按固定清单干活的流水线，Agent 则是能自己查资料、点工具、看结果再决定下一步的实习生。 | [原创](https://space.bilibili.com/1652078084) · [YouTube](https://www.youtube.com/watch?v=EWvNQjAaOHw) | — |
+| **01** | [Agent 的心跳：循环与工具调用（Tool Use）](docs/stages/stage-01.md) | 大模型本身像被关在玻璃房里的天才，Tool Schema 就是递进去的“点单表格”——填对格式，房外程序就帮它查天气、算账或改文件，再把结果递回玻璃房。 | [YouTube](https://www.youtube.com/@anthropic-ai/search?query=agents) | [▶ 动画](https://agentrib.com/learn/#simulators) |
+| **02** | [上下文工程与记忆：为什么聊久了 AI 会变笨？](docs/stages/stage-02.md) | Context 窗口是办公桌桌面（面积有限，堆满废纸就找不到重点），短期记忆是便签，长期记忆是带目录的档案柜（按需抽出，不用全摊桌上）。 | [YouTube](https://www.youtube.com/@aiDotEngineer/search?query=context%20engineering) | [▶ 动画](https://agentrib.com/learn/#simulators) |
+| **03** | [现代 Agent 外壳（Harness）：拆解 Claude Code 与 OpenClaw](docs/stages/stage-03.md) | 大模型是 F1 赛车的发动机，Agent Harness 就是整车底盘、方向盘、刹车、防滚架和仪表盘——没有外壳，裸发动机根本上不了路。 | [YouTube](https://www.youtube.com/watch?v=Ghu6Od2nCuA) | [▶ 动画](https://agentrib.com/learn/#simulators) |
+| **04** | [多智能体协作（Multi-Agent）：分工不是开群闲聊](docs/stages/stage-04.md) | 好的多智能体像医院分诊台（导诊分流 → 专科医生并行检查 → 主任汇总），坏的多智能体像拉 8 个人进微信群反复“好的收到辛苦了”。 | [YouTube](https://www.youtube.com/@HungyiLeeNTU/search?query=Agent) | [▶ 动画](https://agentrib.com/learn/#simulators) |
+| **05** | [协议与能力打包：MCP、Skills 与 A2A](docs/stages/stage-05.md) | MCP 是 AI 世界的 USB-C 通用接口（插上就能连数据库/飞书/GitHub）；Skills 是给员工的岗位 SOP 手册（教它怎么把活干漂亮）；A2A 是不同公司 Agent 之间互通的标准化外交邮件。 | [YouTube](https://www.youtube.com/watch?v=dyt-bhxrrbk) · [YouTube](https://www.youtube.com/watch?v=kQmXtrmQ5Zg) | [▶ 动画](https://agentrib.com/learn/#simulators) |
+| **06** | [浏览器与电脑操控（Browser & Computer Use）](docs/stages/stage-06.md) | API 像走员工内部通道（快且稳），Browser/Computer Use 像雇一名操作员盯着屏幕点鼠标——万不得已才点屏幕，而且绝不能把支付密码直接交给它。 | [YouTube](https://www.youtube.com/@anthropic-ai/search?query=computer%20use) | — |
+| **07** | [评测、追踪与安全：从 Demo 走向靠谱的关键](docs/stages/stage-07.md) | Trace 是飞机黑匣子（出事能回放每一秒），Eval 是驾照考题库（每次改动先过考卷再上路），Safety 是防诈骗防火墙（防网页藏暗指令拐跑 AI）。 | [YouTube](https://www.youtube.com/@aiDotEngineer/search?query=evals) | — |
+| **08** | [指挥 AI 交付上线：从架构蓝图到真实产品](docs/stages/stage-08.md) | 在 AI 编程时代，你不再是逐块搬砖的泥瓦匠，而是拿着施工蓝图和验收标准的建筑总师：讲清逻辑、划清红线、让 AI 施工、按清单验收。 | [原创](https://space.bilibili.com/1652078084) | — |
 
 ---
 
@@ -108,7 +106,7 @@
 ## 单数据源维护与本地预览（零 `npm` 依赖，Node v24 原生运行）
 
 ```bash
-# 1. 修改 data/*.json 或 site-src/* 后，一键生成全部图解、README、分阶段文档、llms.txt 与静态站
+# 1. 修改 data/*.json 或 site-src/* 后，一键生成全部图解、README、分阶段文档与静态站
 node scripts/build.mjs
 
 # 2. 本地启动预览服务器（默认 http://127.0.0.1:4173）
@@ -126,4 +124,4 @@ node scripts/sync-to-agentrib.mjs --target "D:/Github/Agentrib/learn"
 ## 关于与参与贡献
 
 - 由 [Agentrib 工作室](https://agentrib.com/) 维护，视觉规范与双主题交互站遵循 Agentrib 设计体系。
-- 欢迎提交 Issue / PR 补充优质 B 站与 YouTube 视频教程、图解案例或前沿技术雷达信源。
+- 欢迎提交 Issue / PR 补充优质视频教程、图解案例或前沿技术雷达信源。

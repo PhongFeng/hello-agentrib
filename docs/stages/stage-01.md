@@ -58,11 +58,10 @@ sequenceDiagram
 
 ---
 
-## 3. 精选视频精讲（B 站 + YouTube 双轨）
+## 3. 精选视频讲解
 
 | 平台 | 视频 / 频道 | 创作者 | 时长 | 核心收获 |
 | :--- | :--- | :--- | :---: | :--- |
-| **Bilibili 中文** | [一图看懂 ReAct 循环与 Function Calling 工具调用原理](https://search.bilibili.com/all?keyword=AI%20Agent%20Function%20Calling%20ReAct%20%E5%8E%9F%E7%90%86&order=click) | B 站高播精选 | 约 15–30 分钟 | 按播放量精选图解视频，快速看懂大模型如何输出 JSON 调用外部工具并形成闭环。 |
 | **YouTube** | [Anthropic 官方频道：Building Effective Agents 与工具调用精讲](https://www.youtube.com/@anthropic-ai/search?query=agents) | Anthropic Official | 专题合集 | 一手官方工程师拆解如何用简单可靠的循环和工具说明书替代复杂黑盒框架。 |
 
 ---

@@ -43,11 +43,10 @@ flowchart LR
 
 ---
 
-## 3. 精选视频精讲（B 站 + YouTube 双轨）
+## 3. 精选视频讲解
 
 | 平台 | 视频 / 频道 | 创作者 | 时长 | 核心收获 |
 | :--- | :--- | :--- | :---: | :--- |
-| **Bilibili 中文** | [十分钟动画看懂 MCP 协议、Agent Skills 与 A2A 区别](https://search.bilibili.com/all?keyword=MCP%20%E5%8D%8F%E8%AE%AE%20Agent%20Skills%20%E5%8E%9F%E7%90%86&order=click) | B 站高播精选 | 约 10–25 分钟 | 零基础最直观的“USB-C 接口 + 岗位手册”视频拆解，看完立刻分清三大生态概念。 |
 | **YouTube** | [Google Cloud Tech：动画图解 MCP 协议到底怎么工作](https://www.youtube.com/watch?v=dyt-bhxrrbk) | Google Cloud Tech | 约 12 分钟 | 节奏紧凑、动画极清晰的官方原理片，最适合零基础 10 分钟内看懂 Client/Server 通信。 |
 | **YouTube** | [Anthropic 官方工作坊：用 MCP 构建生产级 Agent](https://www.youtube.com/watch?v=kQmXtrmQ5Zg) | Anthropic (Mahesh Murag) | 完整工作坊 | MCP 核心作者亲讲协议设计理念、安全边界与生态演进方向。 |
 

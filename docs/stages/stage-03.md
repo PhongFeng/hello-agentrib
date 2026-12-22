@@ -53,11 +53,10 @@ flowchart TB
 
 ---
 
-## 3. 精选视频精讲（B 站 + YouTube 双轨）
+## 3. 精选视频讲解
 
 | 平台 | 视频 / 频道 | 创作者 | 时长 | 核心收获 |
 | :--- | :--- | :--- | :---: | :--- |
-| **Bilibili 中文** | [Claude Code 与 OpenClaw 架构拆解及保姆级入门体验](https://search.bilibili.com/all?keyword=Claude%20Code%20OpenClaw%20%E6%95%99%E7%A8%8B%20%E6%9E%B6%E6%9E%84&order=click) | B 站高播精选 | 约 30–60 分钟 | 直观看懂现代 Agent 外壳如何管文件、跑命令、配权限、防误删并接管日常任务。 |
 | **YouTube** | [Anthropic 工程团队亲授：如何与 Claude Code 协作开发](https://www.youtube.com/watch?v=Ghu6Od2nCuA) | Anthropic Engineering & Lex Fridman | 深度访谈 | 直接听 Claude Code 缔造者讲清 Harness 设计哲学、子任务委派与权限安全。 |
 
 ---

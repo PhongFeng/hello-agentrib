@@ -76,12 +76,10 @@ function renderReadme({ roadmap, videos, projects, radar }) {
 
   const stageRows = roadmap.stages.map((s) => {
     const vids = videos.videos.filter((v) => v.stageId === s.id);
-    const bili = vids.find((v) => v.platform === 'bilibili');
-    const yt = vids.find((v) => v.platform === 'youtube');
-    const vidLinks = [
-      bili ? `[B站](${bili.url})` : null,
-      yt ? `[YouTube](${yt.url})` : null
-    ].filter(Boolean).join(' · ');
+    const vidLinks = vids.slice(0, 2).map((v) => {
+      const lbl = v.isOriginalSlot ? '原创' : (v.platform === 'youtube' ? 'YouTube' : '视频');
+      return `[${lbl}](${v.url})`;
+    }).join(' · ') || '—';
     const simLink = s.simulator
       ? `[▶ 动画](${roadmap.meta.siteUrl}#simulators)`
       : '—';
@@ -108,9 +106,8 @@ function renderReadme({ roadmap, videos, projects, radar }) {
 **少文字 · 重图解 · 玩动画 · 看视频 · 讲清实现逻辑 · 指挥 AI 交付上线**
 
 [![交互式学习站](https://img.shields.io/badge/交互式学习站-agentrib.com%2Flearn-C4410E?style=for-the-badge)](${roadmap.meta.siteUrl})
-[![B站官方频道](https://img.shields.io/badge/B站原创频道-Agentrib-BE185D?style=for-the-badge)](${videos.originalChannel.url})
+[![原创视频频道](https://img.shields.io/badge/原创视频频道-Agentrib-BE185D?style=for-the-badge)](${videos.originalChannel.url})
 [![路线图版本](https://img.shields.io/badge/Roadmap-v${roadmap.version}-0D7F5C?style=for-the-badge)](docs/radar/latest.md)
-[![llms.txt](https://img.shields.io/badge/AI_Ready-llms.txt-0369A1?style=for-the-badge)](llms.txt)
 
 <p>
   面向 <strong>零基础与 AI 协作开发时代</strong> 打造的视觉化 AI Agent 学习路线。<br/>
@@ -132,8 +129,7 @@ ${pictureTag('assets/diagrams/', 'roadmap-overview', 'Hello Agentrib 全景学�
 ${personaRows}
 
 - 🌐 **最佳沉浸体验（推荐）**：直接打开 **[agentrib.com/learn/](${roadmap.meta.siteUrl})**，内置 **4 个可交互动画微模拟器**、一键勾选进度追踪、中英双语与纯白/纯黑双主题。
-- 🎬 **偏爱看视频学习**：直达 **[Agentrib 官方 B 站频道](${videos.originalChannel.url})** 或按下方表格一键跳转各阶段 B 站 / YouTube 精选教程。
-- 🤖 **让你的 AI 当私教**：将本仓库的 [\`llms.txt\`](llms.txt) 或 [\`llms-full.txt\`](llms-full.txt) 喂给 Claude / ChatGPT / Cursor，即可随时随堂抽查。
+- 🎬 **偏爱看视频学习**：直达 **[Agentrib 原创视频频道](${videos.originalChannel.url})** 或按下方表格一键跳转各阶段精选视频教程。
 
 ---
 
@@ -188,7 +184,7 @@ ${topRadar}
 ## 单数据源维护与本地预览（零 \`npm\` 依赖，Node v24 原生运行）
 
 \`\`\`bash
-# 1. 修改 data/*.json 或 site-src/* 后，一键生成全部图解、README、分阶段文档、llms.txt 与静态站
+# 1. 修改 data/*.json 或 site-src/* 后，一键生成全部图解、README、分阶段文档与静态站
 node scripts/build.mjs
 
 # 2. 本地启动预览服务器（默认 http://127.0.0.1:4173）
@@ -206,7 +202,7 @@ node scripts/sync-to-agentrib.mjs --target "D:/Github/Agentrib/learn"
 ## 关于与参与贡献
 
 - 由 [Agentrib 工作室](${roadmap.meta.homeUrl}) 维护，视觉规范与双主题交互站遵循 Agentrib 设计体系。
-- 欢迎提交 Issue / PR 补充优质 B 站与 YouTube 视频教程、图解案例或前沿技术雷达信源。
+- 欢迎提交 Issue / PR 补充优质视频教程、图解案例或前沿技术雷达信源。
 `;
 }
 
@@ -216,7 +212,7 @@ function renderStageDoc(stage, idx, roadmap, videos) {
   const stageVideos = videos.videos.filter((v) => v.stageId === stage.id);
 
   const videoRows = stageVideos.map((v) => {
-    const plat = v.isOriginalSlot ? 'Agentrib 原创 (B站)' : (v.platform === 'bilibili' ? 'Bilibili 中文' : 'YouTube');
+    const plat = v.isOriginalSlot ? 'Agentrib 原创' : (v.platform === 'youtube' ? 'YouTube' : String(v.platform || '视频'));
     return `| **${plat}** | [${v.title.zh}](${v.url}) | ${v.creator} | ${v.duration} | ${v.keyTakeaway.zh} |`;
   }).join('\n');
 
@@ -267,7 +263,7 @@ ${stage.logicPseudo.zh}
 
 ---
 
-## 3. 精选视频精讲（B 站 + YouTube 双轨）
+## 3. 精选视频讲解
 
 | 平台 | 视频 / 频道 | 创作者 | 时长 | 核心收获 |
 | :--- | :--- | :--- | :---: | :--- |
@@ -342,79 +338,6 @@ ${feedRows}
 `;
 }
 
-function renderLlmsTxt({ roadmap, videos, projects, radar }) {
-  const stageList = roadmap.stages.map((s) =>
-    `- [Stage ${s.index}: ${s.title.zh}](${roadmap.meta.repo}/blob/main/docs/stages/${s.id}.md): ${s.analogy.zh}`
-  ).join('\n');
-
-  return `# Hello Agentrib (AI Agent Visual Learning Roadmap)
-
-> Zero-background-friendly, diagram/animation/video-first AI Agent learning hub by Agentrib Studio.
-> Interactive Website: ${roadmap.meta.siteUrl}
-> GitHub Repository: ${roadmap.meta.repo}
-> Official Bilibili Channel: ${videos.originalChannel.url}
-> Roadmap Version: v${roadmap.version} (Updated ${roadmap.updatedAt})
-
-## Core Philosophy
-- Visual & animation first: every stage pairs an architectural SVG schematic, an everyday analogy, and <=3 crisp key takeaways.
-- Logic over boilerplate: explain system mechanics, boundaries, and verification checks; direct AI coding agents via copy-paste blueprints instead of hand-coding boilerplate.
-- Living roadmap: updated weekly via automated GitHub Actions Tech Radar PRs.
-
-## Stages
-${stageList}
-
-## Additional Resources
-- [Full Plain-Text Knowledge Pack](${roadmap.meta.repo}/blob/main/llms-full.txt): Complete bilingual stage takeaways, anti-patterns, project blueprints, and tech radar.
-- [Living Tech Radar](${roadmap.meta.repo}/blob/main/docs/radar/latest.md): Adopt / Trial / Assess / Hold rings and latest releases (${radar.feed.length} items).
-- [6-Level Project Ladder](${roadmap.meta.siteUrl}#projects): ${projects.levels.length} logic-first blueprints with AI build prompts.
-`;
-}
-
-function renderLlmsFullTxt({ roadmap, videos, projects, radar }) {
-  const stagesText = roadmap.stages.map((s) => {
-    const anti = s.antiPatterns.map((a) => `  - AVOID: ${a.bad.zh} -> DO: ${a.good.zh}`).join('\n');
-    const checks = s.checklist.map((c) => `  - [ ] ${c.text.zh}`).join('\n');
-    return `## Stage ${s.index}: ${s.title.zh} (${s.title.en})
-Analogy: ${s.analogy.zh}
-Key Takeaways:
-- ${s.tldr.zh.join('\n- ')}
-Logic Mental Model:
-${s.logicPseudo.zh}
-Anti-Patterns:
-${anti}
-Acceptance Checklist:
-${checks}
-AI Tutor Prompt:
-${s.aiTutorPrompt.zh}`;
-  }).join('\n\n---\n\n');
-
-  const projText = projects.levels.map((lv) => `### ${lv.level}: ${lv.title.zh}
-Goal: ${lv.goal.zh}
-Flow: ${lv.logicFlow.zh.join(' -> ')}
-AI Build Blueprint Prompt:
-${lv.aiBuildPrompt.zh}`).join('\n\n');
-
-  const radarText = radar.quadrants.map((q) => `- [${q.ring.toUpperCase()}] ${q.name.zh} (${q.tag}): ${q.summary.zh}`).join('\n');
-
-  return `# Hello Agentrib — Full Knowledge Pack (v${roadmap.version})
-Site: ${roadmap.meta.siteUrl}
-Repo: ${roadmap.meta.repo}
-Bilibili: ${videos.originalChannel.url}
-
-${stagesText}
-
----
-
-# 6-Level Logic-First Project Ladder
-${projText}
-
----
-
-# Tech Radar (${radar.updatedAt})
-${radarText}
-`;
-}
-
 export function buildAll({ checkOnly = false } = {}) {
   if (!checkOnly) {
     generateAllDiagrams();
@@ -450,12 +373,7 @@ export function buildAll({ checkOnly = false } = {}) {
     diffs
   );
 
-  // 4. llms.txt & llms-full.txt
-  const llmsTxt = renderLlmsTxt(bundle);
-  writeOrCheck(path.join(ROOT, 'llms.txt'), llmsTxt, checkOnly, diffs);
-  writeOrCheck(path.join(ROOT, 'llms-full.txt'), renderLlmsFullTxt(bundle), checkOnly, diffs);
-
-  // 5. Static interactive site bundle -> site/
+  // 4. Static interactive site bundle -> site/
   const siteDir = path.join(ROOT, 'site');
   const srcDir = path.join(ROOT, 'site-src');
   for (const fname of ['index.html', 'learn.css', 'learn.js', 'favicon.svg']) {
@@ -464,7 +382,6 @@ export function buildAll({ checkOnly = false } = {}) {
   }
   const dataJs = `window.__HELLO_AGENTRIB_DATA__ = ${JSON.stringify(bundle, null, 2)};\n`;
   writeOrCheck(path.join(siteDir, 'learn-data.js'), dataJs, checkOnly, diffs);
-  writeOrCheck(path.join(siteDir, 'llms.txt'), llmsTxt, checkOnly, diffs);
 
   const diagSrcDir = path.join(ROOT, 'assets', 'diagrams');
   for (const file of fs.readdirSync(diagSrcDir).sort()) {
@@ -488,6 +405,6 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   if (checkOnly) {
     console.log(`SSOT check passed (${res.stages} stages, ${res.videos} videos all in sync).`);
   } else {
-    console.log(`Built README.md, docs/, llms.txt, and site/ (${res.stages} stages, ${res.videos} videos).`);
+    console.log(`Built README.md, docs/, and site/ (${res.stages} stages, ${res.videos} videos).`);
   }
 }

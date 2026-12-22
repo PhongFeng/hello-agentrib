@@ -48,11 +48,10 @@ flowchart TB
 
 ---
 
-## 3. 精选视频精讲（B 站 + YouTube 双轨）
+## 3. 精选视频讲解
 
 | 平台 | 视频 / 频道 | 创作者 | 时长 | 核心收获 |
 | :--- | :--- | :--- | :---: | :--- |
-| **Bilibili 中文** | [AI Agent 评测（Eval）、链路追踪与提示注入攻防入门](https://search.bilibili.com/all?keyword=AI%20Agent%20Eval%20%E8%AF%84%E6%B5%8B%20Prompt%20Injection%20%E5%AE%89%E5%85%A8&order=click) | B 站高播精选 | 约 20–40 分钟 | 搞懂为什么不能“凭感觉改 Prompt”，学会看 Trace 面板并识别常见安全注入套路。 |
 | **YouTube** | [AI Engineer：生产级 Agent 评测体系搭建分享](https://www.youtube.com/@aiDotEngineer/search?query=evals) | AI Engineer Summit | 约 25 分钟 | 实战总结如何从 20 道真实用户难题起步建立自动化回归评测飞轮。 |
 
 ---

@@ -45,11 +45,10 @@ flowchart TB
 
 ---
 
-## 3. 精选视频精讲（B 站 + YouTube 双轨）
+## 3. 精选视频讲解
 
 | 平台 | 视频 / 频道 | 创作者 | 时长 | 核心收获 |
 | :--- | :--- | :--- | :---: | :--- |
-| **Bilibili 中文** | [上下文工程（Context Engineering）与 Agent 记忆系统图解](https://search.bilibili.com/all?keyword=Context%20Engineering%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B%20Agent%20Memory&order=click) | B 站高播精选 | 约 20–40 分钟 | 搞懂短期上下文、RAG 检索、长效记忆和上下文压缩如何在长对话里保持 AI 聪明。 |
 | **YouTube** | [AI Engineer 官方峰会：Context Engineering 实战演讲](https://www.youtube.com/@aiDotEngineer/search?query=context%20engineering) | AI Engineer Summit | 约 25 分钟 | 一线工程师分享为什么上下文策划比堆砌 Prompt 更决定 Agent 成败。 |
 
 ---

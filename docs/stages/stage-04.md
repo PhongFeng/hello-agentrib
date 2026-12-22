@@ -47,12 +47,11 @@ flowchart TB
 
 ---
 
-## 3. 精选视频精讲（B 站 + YouTube 双轨）
+## 3. 精选视频讲解
 
 | 平台 | 视频 / 频道 | 创作者 | 时长 | 核心收获 |
 | :--- | :--- | :--- | :---: | :--- |
-| **Bilibili 中文** | [Multi-Agent 多智能体协作模式对比：路由、主管与评审闭环](https://search.bilibili.com/all?keyword=Multi-Agent%20%E5%A4%9A%E6%99%BA%E8%83%BD%E4%BD%93%20%E5%8D%8F%E4%BD%9C%20%E6%9E%B6%E6%9E%84&order=click) | B 站高播精选 | 约 20–35 分钟 | 对比不同多智能体编排结构，搞懂为什么“明确分工 + 上下文隔离”远胜自由群聊。 |
-| **YouTube** | [李宏毅 YouTube 官方频道：生成式 AI 与多智能体最新课程](https://www.youtube.com/@HungyiLeeNTU/search?query=Agent) | Hung-yi Lee (NTU) | 系列公开课 | 官方原版高清更新最快，图解丰富，适合系统化补齐多智能体与规划原理。 |
+| **YouTube** | [李宏毅官方频道：生成式 AI 与多智能体最新课程](https://www.youtube.com/@HungyiLeeNTU/search?query=Agent) | 李宏毅 Hung-yi Lee (NTU) | 系列公开课 | 原版高清更新最快，图解丰富，适合系统化补齐 Agent 规划与多智能体原理。 |
 
 ---
 

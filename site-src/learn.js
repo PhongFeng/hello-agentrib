@@ -16,10 +16,10 @@
       'hero.h1.mid': '，从零看懂 ',
       'hero.h1.em2': 'AI Agent',
       'hero.h1.post': '。',
-      'hero.sub': '告别枯燥代码墙与万字长文。先用生活类比和交互动画吃透底层逻辑，再配 B 站/YouTube 双轨精讲，最后直接指挥 AI 编程助手做出能上线的 Agent。',
+      'hero.sub': '告别枯燥代码墙与万字长文。先用生活类比和交互动画吃透底层逻辑，再配精选视频讲解，最后直接指挥 AI 编程助手做出能上线的 Agent。',
       'hero.cta1': '开始看图学 Stage 00',
       'hero.cta2': '直接玩 4 个交互动画',
-      'hero.cta3': 'Agentrib B 站频道 ↗',
+      'hero.cta3': 'Agentrib 原创视频 ↗',
       'persona.label': '快速高亮你的路线：',
       'persona.all': '查看全部 9 阶段',
       'sec.inspector.h2': '一图看懂当前阶段',
@@ -33,8 +33,8 @@
       'sim.tab.context': '上下文膨胀与压缩',
       'sim.tab.harness': 'Harness / MCP / 权限门控',
       'sim.tab.multiagent': '多智能体 4 拓扑对比',
-      'sec.video.h2': 'B 站 & YouTube 双轨视频精讲',
-      'sec.video.sub': '不想读长文？按阶段直达 B 站中文高播教程、YouTube 官方一手工作坊，以及 Agentrib 官方原创讲解频道。',
+      'sec.video.h2': '精选视频讲解',
+      'sec.video.sub': '不想读长文？按阶段直达 Agentrib 原创视频讲解与全球一手精选课程，不局限于单一平台。',
       'video.stageFilter': '按阶段筛选',
       'sec.proj.h2': '6 级 AI 协作实战阶梯',
       'sec.radar.h2': '前沿技术路线雷达',
@@ -43,7 +43,7 @@
       'lightbox.close': '关闭 ESC',
       'footer.tag': '© 2026 Agentrib 工作室 · Hello Agentrib 开源学习路线',
       'footer.home': 'Agentrib 主页',
-      'footer.bilibili': 'B 站官方频道'
+      'footer.channel': '原创视频频道'
     },
     en: {
       'skip': 'Skip to main content',
@@ -58,10 +58,10 @@
       'hero.h1.mid': ' — via ',
       'hero.h1.em2': 'Diagrams, Animations & Videos',
       'hero.h1.post': '.',
-      'hero.sub': 'Skip walls of text and hand-typed boilerplate. Grasp core logic with everyday analogies and interactive simulators, watch curated Bilibili & YouTube tracks, then direct AI coding agents to build and ship.',
+      'hero.sub': 'Skip walls of text and hand-typed boilerplate. Grasp core logic with everyday analogies and interactive simulators, watch curated videos, then direct AI coding agents to build and ship.',
       'hero.cta1': 'Start Stage 00 Visually',
       'hero.cta2': 'Try 4 Interactive Simulators',
-      'hero.cta3': 'Agentrib on Bilibili ↗',
+      'hero.cta3': 'Agentrib Original Videos ↗',
       'persona.label': 'Highlight a track:',
       'persona.all': 'All 9 Stages',
       'sec.inspector.h2': 'Visual Stage Inspector',
@@ -75,8 +75,8 @@
       'sim.tab.context': 'Context Rot & Compaction',
       'sim.tab.harness': 'Harness, MCP & HITL Gate',
       'sim.tab.multiagent': 'Multi-Agent Topologies',
-      'sec.video.h2': 'Curated Bilibili & YouTube Video Tracks',
-      'sec.video.sub': 'Prefer watching over reading? Jump straight to high-signal Bilibili explainers, first-party YouTube talks, and Agentrib original breakdowns.',
+      'sec.video.h2': 'Curated Video Guides',
+      'sec.video.sub': 'Prefer watching over reading? Jump straight to Agentrib original breakdowns and first-party video talks across platforms.',
       'video.stageFilter': 'Filter by stage',
       'sec.proj.h2': '6-Level Logic-First Project Ladder',
       'sec.radar.h2': 'Living Frontier Tech Radar',
@@ -85,7 +85,7 @@
       'lightbox.close': 'Close ESC',
       'footer.tag': '© 2026 Agentrib Studio · Hello Agentrib Open Roadmap',
       'footer.home': 'Agentrib Home',
-      'footer.bilibili': 'Bilibili Channel'
+      'footer.channel': 'Original Videos'
     }
   };
 
@@ -880,10 +880,10 @@
   /* ---------- Render Video Hub ---------- */
   function renderVideoCardHTML(v) {
     var zh = state.lang === 'zh';
-    var badgeCls = v.isOriginalSlot ? 'platform-badge--orig' : (v.platform === 'bilibili' ? 'platform-badge--bili' : 'platform-badge--yt');
+    var badgeCls = v.isOriginalSlot ? 'platform-badge--orig' : (v.platform === 'youtube' ? 'platform-badge--yt' : 'platform-badge--bili');
     var badgeText = v.isOriginalSlot
       ? (zh ? 'Agentrib 原创' : 'Agentrib Original')
-      : (v.platform === 'bilibili' ? 'Bilibili 中文' : 'YouTube');
+      : (v.platform === 'youtube' ? 'YouTube' : String(v.platform || 'Video'));
     var stageNum = v.stageId.replace('stage-', '');
     var typeHint = v.linkType === 'direct'
       ? (zh ? '直达视频' : 'Direct Video')
@@ -905,10 +905,10 @@
     var ch = DATA.videos.originalChannel;
     var banner = document.getElementById('channel-banner');
     if (banner) {
-      banner.innerHTML = '<div><div class="panel-k">OFFICIAL BILIBILI CHANNEL · ' + esc(ch.handle) + '</div>' +
+      banner.innerHTML = '<div><div class="panel-k">ORIGINAL VIDEO CHANNEL · ' + esc(ch.handle) + '</div>' +
         '<h3 class="channel-banner__title">' + esc(L(ch.name)) + '</h3>' +
         '<p class="channel-banner__desc">' + esc(L(ch.desc)) + '</p></div>' +
-        '<a class="btn btn--main" href="' + esc(ch.url) + '" target="_blank" rel="noopener noreferrer">' + (zh ? '前往 B 站关注频道 ↗' : 'Visit Bilibili Channel ↗') + '</a>';
+        '<a class="btn btn--main" href="' + esc(ch.url) + '" target="_blank" rel="noopener noreferrer">' + (zh ? '前往原创视频频道 ↗' : 'Visit Original Channel ↗') + '</a>';
     }
 
     var pf = document.getElementById('video-platform-filters');
@@ -916,8 +916,7 @@
       var opts = [
         ['all', zh ? '全部视频' : 'All Videos'],
         ['original', zh ? 'Agentrib 原创' : 'Agentrib Original'],
-        ['bilibili', zh ? 'B 站中文精讲' : 'Bilibili (ZH)'],
-        ['youtube', zh ? 'YouTube 一手原声' : 'YouTube (EN)']
+        ['youtube', 'YouTube']
       ];
       pf.innerHTML = opts.map(function (o) {
         return '<button type="button" class="filter-pill' + (state.videoFilter === o[0] ? ' is-active' : '') + '" data-vf="' + o[0] + '">' + esc(o[1]) + '</button>';
@@ -941,7 +940,6 @@
     var list = DATA.videos.videos.filter(function (v) {
       if (state.videoStage !== 'all' && v.stageId !== state.videoStage) return false;
       if (state.videoFilter === 'original') return !!v.isOriginalSlot;
-      if (state.videoFilter === 'bilibili') return v.platform === 'bilibili';
       if (state.videoFilter === 'youtube') return v.platform === 'youtube';
       return true;
     });

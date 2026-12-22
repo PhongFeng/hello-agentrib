@@ -43,12 +43,11 @@ flowchart LR
 
 ---
 
-## 3. 精选视频精讲（B 站 + YouTube 双轨）
+## 3. 精选视频讲解
 
 | 平台 | 视频 / 频道 | 创作者 | 时长 | 核心收获 |
 | :--- | :--- | :--- | :---: | :--- |
-| **Bilibili 中文** | [从 0 到 1 打造并上线一个自己的 AI Agent（含 AI 协作开发实战）](https://search.bilibili.com/all?keyword=AI%20Agent%20%E4%BB%8E0%E5%88%B01%20%E5%AE%9E%E6%88%98%20%E4%B8%8A%E7%BA%BF&order=click) | B 站实战精选 | 约 30–60 分钟 | 跟着完整演示走通“定义蓝图 → 指挥 AI 构建 → 联调验证 → 部署上线”的最后一公里。 |
-| **Agentrib 原创 (B站)** | [【Agentrib 实战槽位】用 AI 交付生产级 Agent 完整复盘](https://space.bilibili.com/1652078084) | Agentrib 官方频道 | 敬请期待 | 结合 Agentrib 四款在线自研产品经验，分享真实交付中如何避坑、控成本与做验收。 |
+| **Agentrib 原创** | [【Agentrib 实战槽位】用 AI 交付生产级 Agent 完整复盘](https://space.bilibili.com/1652078084) | Agentrib 原创频道 | 敬请期待 | 结合 Agentrib 四款在线自研产品经验，分享真实交付中如何避坑、控成本与做验收。 |
 
 ---
 

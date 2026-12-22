@@ -195,7 +195,7 @@ const DIAGRAMS = {
       }
     }
     body += `<rect x="28" y="366" width="904" height="36" rx="8" fill="${p.subtle}" stroke="${p.line}"/>`;
-    body += `<text x="480" y="388" text-anchor="middle" font-family=${FONT_SANS} font-size="12" font-weight="600" fill="${p.ink0}">图解优先  ·  4 个交互微模拟器  ·  B站 &amp; YouTube 双轨视频  ·  6 级 AI 协作实战  ·  每周自动技术雷达</text>`;
+    body += `<text x="480" y="388" text-anchor="middle" font-family=${FONT_SANS} font-size="12" font-weight="600" fill="${p.ink0}">图解优先  ·  4 个交互微模拟器  ·  精选视频讲解  ·  6 级 AI 协作实战  ·  每周自动技术雷达</text>`;
     return wrapSvg({
       width: 960, height: 420, p,
       title: 'Hello Agentrib 全景学习路线图',

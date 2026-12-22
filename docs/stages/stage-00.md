@@ -42,12 +42,11 @@ flowchart LR
 
 ---
 
-## 3. 精选视频精讲（B 站 + YouTube 双轨）
+## 3. 精选视频讲解
 
 | 平台 | 视频 / 频道 | 创作者 | 时长 | 核心收获 |
 | :--- | :--- | :--- | :---: | :--- |
-| **Agentrib 原创 (B站)** | [【Agentrib 原创合集】零基础图解 AI Agent 全系列入口](https://space.bilibili.com/1652078084) | Agentrib 官方频道 | 持续更新 | 关注 Agentrib 官方 B 站空间，获取同步配套的图解与动画视频讲解（后续每期单集 BV 号将直接绑定到各阶段）。 |
-| **Bilibili 中文** | [李宏毅 AI Agent 原理科普（B 站高播放精选）](https://search.bilibili.com/all?keyword=%E6%9D%8E%E5%AE%8F%E6%AF%85%20AI%20Agent&order=click) | 李宏毅（台大公开课） | 约 45–90 分钟 | 用极其通俗的日常比喻讲清大模型为什么能规划、用工具并自主行动，零基础入坑天花板。 |
+| **Agentrib 原创** | [【Agentrib 原创合集】零基础图解 AI Agent 全系列入口](https://space.bilibili.com/1652078084) | Agentrib 原创频道 | 持续更新 | 关注 Agentrib 原创视频频道，获取同步配套的图解与动画视频讲解（后续每期单集链接将直接绑定到各阶段）。 |
 | **YouTube** | [大语言模型深度科普（理解 Agent 大脑的必修课）](https://www.youtube.com/watch?v=EWvNQjAaOHw) | Andrej Karpathy | 3:31:00 | 从零建立对 Token、上下文窗口、工具调用与思维链的直觉认知，建议配合字幕按章节跳看。 |
 
 ---

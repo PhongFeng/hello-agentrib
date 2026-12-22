@@ -1,16 +1,16 @@
 {
   "updatedAt": "2026-12-22",
   "originalChannel": {
-    "platform": "bilibili",
+    "platform": "original",
     "name": {
-      "zh": "Agentrib 官方 B 站频道",
-      "en": "Agentrib Official Bilibili"
+      "zh": "Agentrib 原创视频频道",
+      "en": "Agentrib Original Video Channel"
     },
     "handle": "UID 1652078084",
     "url": "https://space.bilibili.com/1652078084",
     "desc": {
-      "zh": "Agentrib 工作室原创图解与动画精讲合集，持续更新中。",
-      "en": "Agentrib Studio's original visual & animated agent breakdowns on Bilibili."
+      "zh": "Agentrib 工作室原创图解与动画视频合集，持续更新中。",
+      "en": "Agentrib Studio's original visual & animated agent video breakdowns."
     }
   },
   "videos": [
@@ -18,42 +18,22 @@
       "id": "vid-agentrib-home",
       "stageId": "stage-00",
       "lang": "zh",
-      "platform": "bilibili",
+      "platform": "original",
       "linkType": "original-slot",
       "isOriginalSlot": true,
-      "creator": "Agentrib 官方频道",
+      "creator": "Agentrib 原创频道",
       "title": {
         "zh": "【Agentrib 原创合集】零基础图解 AI Agent 全系列入口",
-        "en": "[Agentrib Original] Visual AI Agent Series on Bilibili"
+        "en": "[Agentrib Original] Visual AI Agent Video Series"
       },
       "duration": "持续更新",
       "level": "beginner",
       "keyTakeaway": {
-        "zh": "关注 Agentrib 官方 B 站空间，获取同步配套的图解与动画视频讲解（后续每期单集 BV 号将直接绑定到各阶段）。",
-        "en": "Follow Agentrib's official Bilibili channel for companion animated visual walkthroughs synced with this roadmap."
+        "zh": "关注 Agentrib 原创视频频道，获取同步配套的图解与动画视频讲解（后续每期单集链接将直接绑定到各阶段）。",
+        "en": "Follow Agentrib's original video channel for companion animated visual walkthroughs synced with this roadmap."
       },
       "url": "https://space.bilibili.com/1652078084",
       "searchFallbackUrl": "https://space.bilibili.com/1652078084"
-    },
-    {
-      "id": "vid-s0-zh-1",
-      "stageId": "stage-00",
-      "lang": "zh",
-      "platform": "bilibili",
-      "linkType": "curated-search",
-      "creator": "李宏毅（台大公开课）",
-      "title": {
-        "zh": "李宏毅 AI Agent 原理科普（B 站高播放精选）",
-        "en": "Hung-yi Lee: AI Agent Fundamentals (Bilibili Top Views)"
-      },
-      "duration": "约 45–90 分钟",
-      "level": "beginner",
-      "keyTakeaway": {
-        "zh": "用极其通俗的日常比喻讲清大模型为什么能规划、用工具并自主行动，零基础入坑天花板。",
-        "en": "Renowned beginner-friendly visual explanation of how LLMs become goal-directed agents."
-      },
-      "url": "https://search.bilibili.com/all?keyword=%E6%9D%8E%E5%AE%8F%E6%AF%85%20AI%20Agent&order=click",
-      "searchFallbackUrl": "https://search.bilibili.com/all?keyword=%E6%9D%8E%E5%AE%8F%E6%AF%85%20AI%20Agent&order=click"
     },
     {
       "id": "vid-s0-en-1",
@@ -76,26 +56,6 @@
       "searchFallbackUrl": "https://www.youtube.com/results?search_query=Andrej+Karpathy+Deep+Dive+into+LLMs+like+ChatGPT"
     },
     {
-      "id": "vid-s1-zh-1",
-      "stageId": "stage-01",
-      "lang": "zh",
-      "platform": "bilibili",
-      "linkType": "curated-search",
-      "creator": "B 站高播精选",
-      "title": {
-        "zh": "一图看懂 ReAct 循环与 Function Calling 工具调用原理",
-        "en": "ReAct Loop & Function Calling Explained Visually (Bilibili)"
-      },
-      "duration": "约 15–30 分钟",
-      "level": "beginner",
-      "keyTakeaway": {
-        "zh": "按播放量精选图解视频，快速看懂大模型如何输出 JSON 调用外部工具并形成闭环。",
-        "en": "Top-viewed visual walkthroughs of the Observe-Think-Act loop and structured JSON tool calls."
-      },
-      "url": "https://search.bilibili.com/all?keyword=AI%20Agent%20Function%20Calling%20ReAct%20%E5%8E%9F%E7%90%86&order=click",
-      "searchFallbackUrl": "https://search.bilibili.com/all?keyword=AI%20Agent%20Function%20Calling%20ReAct%20%E5%8E%9F%E7%90%86&order=click"
-    },
-    {
       "id": "vid-s1-en-1",
       "stageId": "stage-01",
       "lang": "en",
@@ -114,26 +74,6 @@
       },
       "url": "https://www.youtube.com/@anthropic-ai/search?query=agents",
       "searchFallbackUrl": "https://www.youtube.com/results?search_query=Anthropic+Building+Effective+Agents"
-    },
-    {
-      "id": "vid-s2-zh-1",
-      "stageId": "stage-02",
-      "lang": "zh",
-      "platform": "bilibili",
-      "linkType": "curated-search",
-      "creator": "B 站高播精选",
-      "title": {
-        "zh": "上下文工程（Context Engineering）与 Agent 记忆系统图解",
-        "en": "Context Engineering & Agent Memory Visualized (Bilibili)"
-      },
-      "duration": "约 20–40 分钟",
-      "level": "logic",
-      "keyTakeaway": {
-        "zh": "搞懂短期上下文、RAG 检索、长效记忆和上下文压缩如何在长对话里保持 AI 聪明。",
-        "en": "Clear Chinese explanations of working context, RAG retrieval, persistent memory, and compaction."
-      },
-      "url": "https://search.bilibili.com/all?keyword=Context%20Engineering%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B%20Agent%20Memory&order=click",
-      "searchFallbackUrl": "https://search.bilibili.com/all?keyword=Context%20Engineering%20Agent%20Memory&order=click"
     },
     {
       "id": "vid-s2-en-1",
@@ -156,26 +96,6 @@
       "searchFallbackUrl": "https://www.youtube.com/results?search_query=AI+Engineer+Context+Engineering+Agents"
     },
     {
-      "id": "vid-s3-zh-1",
-      "stageId": "stage-03",
-      "lang": "zh",
-      "platform": "bilibili",
-      "linkType": "curated-search",
-      "creator": "B 站高播精选",
-      "title": {
-        "zh": "Claude Code 与 OpenClaw 架构拆解及保姆级入门体验",
-        "en": "Claude Code & OpenClaw Harness Walkthrough (Bilibili)"
-      },
-      "duration": "约 30–60 分钟",
-      "level": "beginner",
-      "keyTakeaway": {
-        "zh": "直观看懂现代 Agent 外壳如何管文件、跑命令、配权限、防误删并接管日常任务。",
-        "en": "Step-by-step Chinese demos of modern coding and local personal agent harnesses."
-      },
-      "url": "https://search.bilibili.com/all?keyword=Claude%20Code%20OpenClaw%20%E6%95%99%E7%A8%8B%20%E6%9E%B6%E6%9E%84&order=click",
-      "searchFallbackUrl": "https://search.bilibili.com/all?keyword=Claude%20Code%20%E6%95%99%E7%A8%8B&order=click"
-    },
-    {
       "id": "vid-s3-en-1",
       "stageId": "stage-03",
       "lang": "en",
@@ -196,64 +116,24 @@
       "searchFallbackUrl": "https://www.youtube.com/results?search_query=How+to+program+with+Claude+Code+Anthropic"
     },
     {
-      "id": "vid-s4-zh-1",
-      "stageId": "stage-04",
-      "lang": "zh",
-      "platform": "bilibili",
-      "linkType": "curated-search",
-      "creator": "B 站高播精选",
-      "title": {
-        "zh": "Multi-Agent 多智能体协作模式对比：路由、主管与评审闭环",
-        "en": "Multi-Agent Patterns: Router, Supervisor & Evaluator (Bilibili)"
-      },
-      "duration": "约 20–35 分钟",
-      "level": "logic",
-      "keyTakeaway": {
-        "zh": "对比不同多智能体编排结构，搞懂为什么“明确分工 + 上下文隔离”远胜自由群聊。",
-        "en": "Visual comparison of structured multi-agent topologies vs. chatty swarms."
-      },
-      "url": "https://search.bilibili.com/all?keyword=Multi-Agent%20%E5%A4%9A%E6%99%BA%E8%83%BD%E4%BD%93%20%E5%8D%8F%E4%BD%9C%20%E6%9E%B6%E6%9E%84&order=click",
-      "searchFallbackUrl": "https://search.bilibili.com/all?keyword=%E5%A4%9A%E6%99%BA%E8%83%BD%E4%BD%93%20%E5%8E%9F%E7%90%86&order=click"
-    },
-    {
       "id": "vid-s4-en-1",
       "stageId": "stage-04",
-      "lang": "en",
+      "lang": "zh",
       "platform": "youtube",
       "linkType": "channel",
-      "creator": "Hung-yi Lee (NTU)",
+      "creator": "李宏毅 Hung-yi Lee (NTU)",
       "title": {
-        "zh": "李宏毅 YouTube 官方频道：生成式 AI 与多智能体最新课程",
+        "zh": "李宏毅官方频道：生成式 AI 与多智能体最新课程",
         "en": "Hung-yi Lee Official Channel: Generative AI & Multi-Agent Lectures"
       },
       "duration": "系列公开课",
       "level": "beginner",
       "keyTakeaway": {
-        "zh": "官方原版高清更新最快，图解丰富，适合系统化补齐多智能体与规划原理。",
+        "zh": "原版高清更新最快，图解丰富，适合系统化补齐 Agent 规划与多智能体原理。",
         "en": "Official NTU lecture series with clear slides and visual intuition on planning and multi-agent systems."
       },
       "url": "https://www.youtube.com/@HungyiLeeNTU/search?query=Agent",
       "searchFallbackUrl": "https://www.youtube.com/@HungyiLeeNTU"
-    },
-    {
-      "id": "vid-s5-zh-1",
-      "stageId": "stage-05",
-      "lang": "zh",
-      "platform": "bilibili",
-      "linkType": "curated-search",
-      "creator": "B 站高播精选",
-      "title": {
-        "zh": "十分钟动画看懂 MCP 协议、Agent Skills 与 A2A 区别",
-        "en": "MCP, Agent Skills & A2A Explained Visually (Bilibili)"
-      },
-      "duration": "约 10–25 分钟",
-      "level": "beginner",
-      "keyTakeaway": {
-        "zh": "零基础最直观的“USB-C 接口 + 岗位手册”视频拆解，看完立刻分清三大生态概念。",
-        "en": "Fast visual Chinese explainer separating MCP connectivity, Skills playbooks, and A2A collaboration."
-      },
-      "url": "https://search.bilibili.com/all?keyword=MCP%20%E5%8D%8F%E8%AE%AE%20Agent%20Skills%20%E5%8E%9F%E7%90%86&order=click",
-      "searchFallbackUrl": "https://search.bilibili.com/all?keyword=MCP%E5%8D%8F%E8%AE%AE%20%E6%95%99%E7%A8%8B&order=click"
     },
     {
       "id": "vid-s5-en-1",
@@ -296,26 +176,6 @@
       "searchFallbackUrl": "https://www.youtube.com/results?search_query=Building+Agents+with+Model+Context+Protocol+Mahesh+Murag"
     },
     {
-      "id": "vid-s6-zh-1",
-      "stageId": "stage-06",
-      "lang": "zh",
-      "platform": "bilibili",
-      "linkType": "curated-search",
-      "creator": "B 站高播精选",
-      "title": {
-        "zh": "Browser Use 与 Computer Use 实操演示：让 AI 自己操作网页和电脑",
-        "en": "Browser Use & Computer Use Live Demos (Bilibili)"
-      },
-      "duration": "约 15–30 分钟",
-      "level": "beginner",
-      "keyTakeaway": {
-        "zh": "通过真实录屏演示直观理解网页元素标注、视觉点击和异常接管机制。",
-        "en": "Live visual demos showing DOM element tagging, GUI clicks, and failure recovery."
-      },
-      "url": "https://search.bilibili.com/all?keyword=browser-use%20Computer%20Use%20Agent%20%E6%BC%94%E7%A4%BA&order=click",
-      "searchFallbackUrl": "https://search.bilibili.com/all?keyword=browser-use%20%E6%95%99%E7%A8%8B&order=click"
-    },
-    {
       "id": "vid-s6-en-1",
       "stageId": "stage-06",
       "lang": "en",
@@ -334,26 +194,6 @@
       },
       "url": "https://www.youtube.com/@anthropic-ai/search?query=computer%20use",
       "searchFallbackUrl": "https://www.youtube.com/results?search_query=Anthropic+Computer+Use+browser-use+demo"
-    },
-    {
-      "id": "vid-s7-zh-1",
-      "stageId": "stage-07",
-      "lang": "zh",
-      "platform": "bilibili",
-      "linkType": "curated-search",
-      "creator": "B 站高播精选",
-      "title": {
-        "zh": "AI Agent 评测（Eval）、链路追踪与提示注入攻防入门",
-        "en": "Agent Evals, Tracing & Prompt Injection Safety (Bilibili)"
-      },
-      "duration": "约 20–40 分钟",
-      "level": "logic",
-      "keyTakeaway": {
-        "zh": "搞懂为什么不能“凭感觉改 Prompt”，学会看 Trace 面板并识别常见安全注入套路。",
-        "en": "Learn how to inspect execution traces, run regression evals, and spot prompt injection traps."
-      },
-      "url": "https://search.bilibili.com/all?keyword=AI%20Agent%20Eval%20%E8%AF%84%E6%B5%8B%20Prompt%20Injection%20%E5%AE%89%E5%85%A8&order=click",
-      "searchFallbackUrl": "https://search.bilibili.com/all?keyword=AI%20Agent%20%E8%AF%84%E6%B5%8B%20Trace&order=click"
     },
     {
       "id": "vid-s7-en-1",
@@ -376,33 +216,13 @@
       "searchFallbackUrl": "https://www.youtube.com/results?search_query=AI+Engineer+Agent+Evals+Observability"
     },
     {
-      "id": "vid-s8-zh-1",
-      "stageId": "stage-08",
-      "lang": "zh",
-      "platform": "bilibili",
-      "linkType": "curated-search",
-      "creator": "B 站实战精选",
-      "title": {
-        "zh": "从 0 到 1 打造并上线一个自己的 AI Agent（含 AI 协作开发实战）",
-        "en": "Ship Your First Real AI Agent End-to-End (Bilibili)"
-      },
-      "duration": "约 30–60 分钟",
-      "level": "beginner",
-      "keyTakeaway": {
-        "zh": "跟着完整演示走通“定义蓝图 → 指挥 AI 构建 → 联调验证 → 部署上线”的最后一公里。",
-        "en": "Follow an end-to-end build from blueprint to verification and live deployment."
-      },
-      "url": "https://search.bilibili.com/all?keyword=AI%20Agent%20%E4%BB%8E0%E5%88%B01%20%E5%AE%9E%E6%88%98%20%E4%B8%8A%E7%BA%BF&order=click",
-      "searchFallbackUrl": "https://search.bilibili.com/all?keyword=AI%20Agent%20%E5%AE%9E%E6%88%98%20%E4%BB%8E0%E5%88%B01&order=click"
-    },
-    {
       "id": "vid-s8-original",
       "stageId": "stage-08",
       "lang": "zh",
-      "platform": "bilibili",
+      "platform": "original",
       "linkType": "original-slot",
       "isOriginalSlot": true,
-      "creator": "Agentrib 官方频道",
+      "creator": "Agentrib 原创频道",
       "title": {
         "zh": "【Agentrib 实战槽位】用 AI 交付生产级 Agent 完整复盘",
         "en": "[Agentrib Original Slot] Shipping Production Agents with AI"
