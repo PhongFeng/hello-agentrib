@@ -1,0 +1,219 @@
+{
+  "updatedAt": "2026-12-22",
+  "philosophy": {
+    "zh": "不用从零手敲几百行样板代码——先看懂逻辑流，再用现成工具体验，最后复制下方“AI 构建蓝图 Prompt”交给 Claude Code / Cursor / Antigravity 生成并按清单验收！",
+    "en": "Skip hand-typing boilerplate — understand the logic flow, try the no-code mental model, then paste the AI Build Blueprint into Claude Code / Cursor / Antigravity and verify every check."
+  },
+  "levels": [
+    {
+      "id": "level-01",
+      "level": "L1",
+      "stageRef": "stage-01",
+      "difficulty": { "zh": "入门 · 15 分钟", "en": "Starter · 15 min" },
+      "title": { "zh": "智能计算与单位换算助手", "en": "Reliable Calculator & Unit Agent" },
+      "goal": {
+        "zh": "验证最小 Agent 循环：遇到算术绝不靠大模型心算瞎猜，强制走工具校验与报错重试。",
+        "en": "Prove the minimal agent loop: never let the model guess math — enforce strict tool schema + error recovery."
+      },
+      "logicFlow": {
+        "zh": ["接收自然语言算式", "模型输出严格 JSON 参数", "安全计算器执行并返回结果", "格式错误时自动提示重试"],
+        "en": ["Receive user math query", "Emit typed JSON tool call", "Execute safe calculator", "Feed schema error back on retry"]
+      },
+      "noCodePath": {
+        "zh": "先在上方「微模拟器 01」完整跑通正常计算 + 除零错误自救两个分支。",
+        "en": "Walk through both the normal call and divide-by-zero recovery inside Simulator 01."
+      },
+      "aiBuildPrompt": {
+        "zh": "请帮我做一个极简的“计算与单位换算 Agent”（单文件可运行，零重型框架）。\n要求：\n1. 只提供 2 个工具：safe_calc(expression) 和 convert_unit(value, from_unit, to_unit)，禁止使用危险 eval。\n2. 严格校验参数类型，若除零或单位不支持，把清晰报错返回给模型让它自行修正。\n3. 设置最多 5 步循环上限，并打印每一步的 Thought / Tool Call / Observation。\n4. 附带 5 条自动验收测试用例（含 1 条故意除零、1 条非法单位）。",
+        "en": "Build a minimal single-file Calculator & Unit Conversion Agent with zero heavy frameworks.\nRequirements:\n1. Expose only 2 tools: safe_calc(expression) and convert_unit(value, from_unit, to_unit) — no unsafe eval.\n2. Validate arguments strictly; return clear errors back into the loop on invalid units or divide-by-zero.\n3. Enforce max_steps=5 and print every step's trace.\n4. Include 5 automated acceptance tests (including divide-by-zero and invalid unit recovery)."
+      },
+      "acceptanceChecks": {
+        "zh": [
+          "问它 19873 * 48291 时，必须调用计算工具而非凭记忆心算",
+          "输入“100 除以 0”时，不会程序崩溃，而是温和提示并安全结束",
+          "终端清晰打印每一步调用日志，且永不超过 5 轮"
+        ],
+        "en": [
+          "Calls the calculator tool instead of guessing 19873 * 48291",
+          "Handles division by zero gracefully without crashing",
+          "Logs every loop step clearly and never exceeds 5 steps"
+        ]
+      }
+    },
+    {
+      "id": "level-02",
+      "level": "L2",
+      "stageRef": "stage-02",
+      "difficulty": { "zh": "入门 · 30 分钟", "en": "Starter · 30 min" },
+      "title": { "zh": "带来源引用的联网调研助手", "en": "Cited Web Research Agent" },
+      "goal": {
+        "zh": "学会控制上下文噪音：搜索结果先读摘要再挑 2–3 篇深读，最终结论每句带可点击来源。",
+        "en": "Master context hygiene: scan search snippets first, read only 2–3 top sources, and ground every claim with citations."
+      },
+      "logicFlow": {
+        "zh": ["把宽泛问题拆成 2–3 个搜索词", "只取前 5 条摘要筛选高相关页面", "精简提取关键事实防 Context 撑爆", "输出结构化简报 + 原始链接引用"],
+        "en": ["Split query into 2–3 searches", "Filter top snippets first", "Extract compact facts to prevent rot", "Output brief with verified citations"]
+      },
+      "noCodePath": {
+        "zh": "在「微模拟器 02」体验直接塞整页网页 vs 先筛摘要的上下文差异，再用 Perplexity / ChatGPT 联网模式对照体验。",
+        "en": "Compare raw HTML dumps vs. progressive disclosure in Simulator 02 before building."
+      },
+      "aiBuildPrompt": {
+        "zh": "请帮我构建一个“带来源引用的轻量调研 Agent”。\n逻辑要求：\n1. 工具分两级：search_titles(query) 只返回标题+简介+URL；read_excerpt(url) 自动去除导航栏并限制最多返回 1500 字。\n2. 最多检索 3 轮，严禁编造未读过的链接。\n3. 输出 Markdown 简报，每个核心观点末尾必须标注 [来源编号] 并附真实 URL。\n4. 统计并打印本次调研的总步数和总字符数。",
+        "en": "Build a lightweight Cited Web Research Agent.\nLogic:\n1. Split tools into search_titles(query) (metadata only) and read_excerpt(url) (cleaned text capped at 1,500 chars).\n2. Cap at 3 search rounds and forbid uncited claims.\n3. Output a concise Markdown brief where every key claim links to a fetched URL.\n4. Print step count and total context size."
+      },
+      "acceptanceChecks": {
+        "zh": [
+          "输出中的每一个 URL 都真实存在于搜索结果中，无凭空捏造",
+          "遇到打不开的网页能自动跳过并改读下一篇",
+          "单篇长网页不会撑爆上下文窗口"
+        ],
+        "en": [
+          "Every cited URL actually came from the tool output (zero hallucinated links)",
+          "Skips unreachable pages gracefully and continues",
+          "Long web pages are trimmed cleanly before entering context"
+        ]
+      }
+    },
+    {
+      "id": "level-03",
+      "level": "L3",
+      "stageRef": "stage-02",
+      "difficulty": { "zh": "基础 · 40 分钟", "en": "Core · 40 min" },
+      "title": { "zh": "个人文档问答助手（防幻觉版）", "en": "Grounded Document QA Agent" },
+      "goal": {
+        "zh": "理解 RAG 检索与“不知道就诚实说不知道”的防幻觉机制，告别胡编乱造。",
+        "en": "Understand chunking, retrieval, citation pinning, and honest abstention when the answer isn't in the docs."
+      },
+      "logicFlow": {
+        "zh": ["把文档按章节切块并记下页码/文件名", "先搜目录再取最相关的 3 个片段", "仅基于片段作答并附原文定位", "文档没写时明确回答“未找到依据”"],
+        "en": ["Chunk docs with file/page metadata", "Retrieve top-3 relevant passages", "Answer strictly with source quotes", "Abstain honestly if unsupported"]
+      },
+      "noCodePath": {
+        "zh": "先用 NotebookLM 上传 2 份自己的 PDF，故意问一个文档里完全没提过的问题，观察它是如何拒答与标注引用的。",
+        "en": "Upload 2 PDFs to NotebookLM and ask one unanswerable question to observe grounded citations and abstention."
+      },
+      "aiBuildPrompt": {
+        "zh": "请帮我搭建一个“本地 Markdown/PDF 文件夹防幻觉问答 Agent”。\n逻辑要求：\n1. 启动时将 docs/ 下的文档按段落切块，保留文件名与标题路径。\n2. 提供 list_docs() 和 search_chunks(query, top_k=4) 两个工具。\n3. 回答必须附带 [文件名 · 段落标题] 溯源；若检索片段不含答案，必须明确回复“现有资料中未找到相关依据”，严禁自由发挥。\n4. 附带 3 道测试题（2 道文档内有答案，1 道文档外陷阱题检验是否会瞎编）。",
+        "en": "Build a Grounded Local Docs QA Agent for a docs/ folder.\nLogic:\n1. Chunk Markdown/PDF files preserving filename and section heading.\n2. Expose list_docs() and search_chunks(query, top_k=4).\n3. Cite [file · section] on every answer; reply 'Not found in provided docs' when unsupported.\n4. Include 3 tests (2 answerable + 1 out-of-scope abstention trap)."
+      },
+      "acceptanceChecks": {
+        "zh": [
+          "文档内的问题能准确回答并标出对应文件名与章节",
+          "故意问文档里没有的事，能坦诚拒答而不瞎编",
+          "新增一篇文档后重新检索能立刻查到"
+        ],
+        "en": [
+          "Answers in-doc questions with exact file and heading citations",
+          "Refuses to hallucinate on out-of-scope trap questions",
+          "Picks up newly added files cleanly"
+        ]
+      }
+    },
+    {
+      "id": "level-04",
+      "level": "L4",
+      "stageRef": "stage-04",
+      "difficulty": { "zh": "进阶 · 45 分钟", "en": "Intermediate · 45 min" },
+      "title": { "zh": "自动化变更审查助手（合同/文档/代码通用）", "en": "Diff & Risk Review Agent" },
+      "goal": {
+        "zh": "实践“干活与评审分离”和结构化输出：自动阅读前后修改差异，按高/中/低风险分级提醒。",
+        "en": "Practice structured risk ranking and reviewer separation across code diffs, contracts, or policy drafts."
+      },
+      "logicFlow": {
+        "zh": ["读取两版文件差异（Diff）", "按安全/逻辑/边界规则逐条扫描", "只输出高/中/低风险分级清单", "给出具体修改建议与验证项"],
+        "en": ["Read exact diff between v1 and v2", "Scan against checklist rules", "Rank High/Medium/Low risks", "Suggest concrete fixes & checks"]
+      },
+      "noCodePath": {
+        "zh": "把两版合同草稿或文章修改记录贴给 AI，同时附上你自定义的 5 条《审查红线清单》，体会结构化审查与笼统说“帮我看看”的天壤之别。",
+        "en": "Paste two versions of a contract or doc plus a 5-item red-line checklist into an assistant and compare against a vague 'please review this' prompt."
+      },
+      "aiBuildPrompt": {
+        "zh": "请帮我做一个“变更风险审查 Agent”，支持读取 git diff 或两个文本文件的差异。\n逻辑要求：\n1. 工具只读：get_diff()、read_file_context(file, line_range)，禁止修改原文件。\n2. 将发现的问题按 P0（高危必改）/ P1（逻辑隐患）/ P2（优化建议）结构化输出，每条必须指出具体文件、行号与修复建议。\n3. 若没有高危问题，明确说明通过，不要为了凑字数强行挑刺。\n4. 内置一份可自定义的 rules.md 审查清单（Skills 思路）。",
+        "en": "Build a read-only Diff Risk Review Agent for git diff or two text files.\nLogic:\n1. Read-only tools only: get_diff() and read_file_context(file, lines).\n2. Output findings ranked P0/P1/P2 with exact locations and concrete fixes.\n3. Explicitly approve clean diffs instead of inventing nitpicks.\n4. Load customizable review rules from rules.md (Skills pattern)."
+      },
+      "acceptanceChecks": {
+        "zh": [
+          "能准确揪出故意埋入的高危错误（如删库命令、漏掉校验或错别金额）",
+          "面对完全没问题的改动，能干净放行不强行编造废话",
+          "全程只读，绝不私自改动原文件"
+        ],
+        "en": [
+          "Catches a planted high-risk bug or policy flaw accurately",
+          "Cleanly approves a valid diff without fabricated nitpicks",
+          "Strictly read-only — never mutates target files"
+        ]
+      }
+    },
+    {
+      "id": "level-05",
+      "level": "L5",
+      "stageRef": "stage-06",
+      "difficulty": { "zh": "进阶 · 60 分钟", "en": "Intermediate · 60 min" },
+      "title": { "zh": "带安全围栏的浏览器信息采集助手", "en": "Fenced Browser Extraction Agent" },
+      "goal": {
+        "zh": "掌握网页元素观察、结构化提取、域名白名单与人工接管点设计。",
+        "en": "Combine DOM observation, structured table extraction, domain allowlists, and human-handoff checkpoints."
+      },
+      "logicFlow": {
+        "zh": ["打开白名单公开网页", "读取 DOM 结构并翻页定位", "遇登录/验证码立刻暂停提醒人工", "导出清洗后的 CSV / Markdown 表格"],
+        "en": ["Open allowlisted public URL", "Inspect compact DOM & paginate", "Pause for human on login/CAPTCHA", "Export verified CSV / Markdown table"]
+      },
+      "noCodePath": {
+        "zh": "体验 browser-use 开源演示或浏览器内建 Agent，观察它如何在公开文档站提取数据并避开广告弹窗。",
+        "en": "Try a browser-use demo on a public site and watch how it handles dynamic popups and pagination."
+      },
+      "aiBuildPrompt": {
+        "zh": "请帮我基于 Playwright 做一个“带安全围栏的公开网页采集 Agent”。\n逻辑要求：\n1. 启动时必须配置 allowed_domains 白名单，禁止跳转到白名单外域名。\n2. 仅允许只读浏览操作（打开、滚动、点击分页、提取文本），严禁自动填写密码或点击支付按钮。\n3. 检测到登录墙或验证码时自动截图保存并暂停，提示人工处理。\n4. 采集完成后做字段非空校验，并导出为结构化 JSON 和 Markdown 表格。",
+        "en": "Build a Fenced Public Web Extraction Agent using Playwright.\nLogic:\n1. Enforce an explicit allowed_domains allowlist.\n2. Allow read-only navigation only (open, scroll, paginate, extract) — forbid password/payment clicks.\n3. Detect login walls or CAPTCHAs, save a screenshot, and pause for human handoff.\n4. Validate non-empty fields and export JSON + Markdown."
+      },
+      "acceptanceChecks": {
+        "zh": [
+          "尝试跳转白名单外网站时会被安全规则直接拦截",
+          "遇到弹窗或异常页面会留存截图和日志，不会无声卡死",
+          "导出表格字段齐全，可直接打开阅读"
+        ],
+        "en": [
+          "Blocks navigation outside the domain allowlist",
+          "Captures screenshot & log on unexpected pages instead of hanging silently",
+          "Outputs a clean, validated Markdown/JSON table"
+        ]
+      }
+    },
+    {
+      "id": "level-06",
+      "level": "L6",
+      "stageRef": "stage-08",
+      "difficulty": { "zh": "综合 · 1 周末", "en": "Capstone · 1 Weekend" },
+      "title": { "zh": "个人专属 Agent Harness（工具 + Skills + 护栏 + Eval）", "en": "Personal Agent Harness Capstone" },
+      "goal": {
+        "zh": "把 9 个阶段融会贯通：打造一个可挂载 MCP、按需加载 Skills、带审批门控和 10 题回归评测的个人助理。",
+        "en": "Bring all 9 stages together into a personal harness with pluggable MCP tools, on-demand Skills, HITL gates, and a 10-case eval suite."
+      },
+      "logicFlow": {
+        "zh": ["加载用户目标与可插拔 MCP/Skills", "运行循环并自动压缩超长上下文", "高危写操作触发人工确认门控", "落盘全链路 Trace 并跑通 10 道 Eval"],
+        "en": ["Load goal + pluggable MCP/Skills", "Run loop with auto context compaction", "Gate destructive actions via HITL", "Persist full traces & run 10 evals"]
+      },
+      "noCodePath": {
+        "zh": "先在「微模拟器 03」演练完整的 MCP + Skills + HITL 流程，再打开 Claude Code / OpenClaw 亲自写一个自定义 `SKILL.md` 跑通一个日常真实任务。",
+        "en": "Test the full MCP + Skills + HITL flow in Simulator 03, then author one custom SKILL.md inside Claude Code or OpenClaw for a real daily workflow."
+      },
+      "aiBuildPrompt": {
+        "zh": "请帮我搭建一个极简但完整的“个人 Agent Harness 原型”。\n架构要求：\n1. 模块清晰分为 4 个文件：loop（核心循环与上下文压缩）、tools（可插拔工具与权限等级）、skills（从 skills/*.md 按需加载）、eval（10 道自动化测试题）。\n2. 权限分级：read 类自动放行；write/exec 类必须命令行交互确认 [y/N]。\n3. 每次运行自动把完整轨迹保存到 traces/ 目录，包含耗时、步数与 Token 估算。\n4. 配置单次最大 12 步和预算熔断阈值，附带清晰 README 说明怎么运行测试。",
+        "en": "Build a clean, modular Personal Agent Harness prototype.\nArchitecture:\n1. Separate 4 modules: loop (agent loop + context compaction), tools (typed tools + permission levels), skills (on-demand loader for skills/*.md), and eval (10 automated regression checks).\n2. Permission policy: auto-allow read tools; require [y/N] HITL confirmation for write/exec tools.\n3. Persist full step traces (latency, steps, token estimate) under traces/.\n4. Enforce max_steps=12 and spend cap, with one-command eval verification."
+      },
+      "acceptanceChecks": {
+        "zh": [
+          "往 skills/ 目录放入新 SOP 文件，无需改主代码就能被按需识别加载",
+          "触发文件写入或删除前必定弹出确认提示，拒绝后能安全降级",
+          "traces/ 里留存完整回放记录，且 10 道 Eval 测试全部绿灯通过"
+        ],
+        "en": [
+          "Adding a new file to skills/ is discovered on demand without editing core code",
+          "Write/delete actions pause for HITL confirmation and abort cleanly if denied",
+          "Full traces are saved to traces/ and all 10 evals pass"
+        ]
+      }
+    }
+  ]
+}

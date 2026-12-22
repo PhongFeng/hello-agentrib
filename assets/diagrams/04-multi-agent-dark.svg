@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 380" width="920" height="380" role="img" aria-label="Stage 04: 生产级 Multi-Agent 四种标准编排拓扑">
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(255,255,255,0.045)" stroke-width="1"/>
+    </pattern>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#8A8A8A"/>
+    </marker>
+    <marker id="arr-brand" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#FF6B2B"/>
+    </marker>
+    <marker id="arr-c1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#2FD6A3"/>
+    </marker>
+    <marker id="arr-danger" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#F87171"/>
+    </marker>
+  </defs>
+  <rect width="920" height="380" rx="12" fill="#000000"/>
+  <rect width="920" height="380" rx="12" fill="url(#grid)"/>
+  <rect x="0.5" y="0.5" width="919" height="379" rx="12" fill="none" stroke="rgba(255,255,255,0.14)"/>
+  <g transform="translate(28, 22)">
+    <g transform="scale(0.36)">
+      <path d="M24.5 9H34L18 55H8.5L24.5 9Z" fill="#FFFFFF"/>
+      <path d="M35.7 17H42.3L45.6 26.5H32.4L35.7 17Z" fill="#FFFFFF"/>
+      <path d="M30.8 31.25H47.2L50.5 40.75H27.5L30.8 31.25Z" fill="#FF6B2B"/>
+      <path d="M25.8 45.5H52.2L55.5 55H22.5L25.8 45.5Z" fill="#FFFFFF"/>
+    </g>
+    <text x="32" y="16" font-family="'JetBrains Mono','Cascadia Mono',Consolas,monospace" font-size="11" font-weight="600" letter-spacing="1.2" fill="#FF6B2B">STAGE 04 · MULTI-AGENT COORDINATION</text>
+    <text x="864" y="16" text-anchor="end" font-family="'Inter','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="12" fill="#8A8A8A">多智能体是协调与隔离问题，不是角色扮演游戏</text>
+  </g>
+  <line x1="28" y1="54" x2="892" y2="54" stroke="rgba(255,255,255,0.14)"/>
+  <g><rect x="28" y="74" width="420" height="110" rx="10" fill="#121212" stroke="rgba(255,255,255,0.28)" stroke-width="1.2"/><rect x="28" y="84" width="3.5" height="90" rx="2" fill="#38BDF8"/><text x="42" y="96" font-family="'JetBrains Mono','Cascadia Mono',Consolas,monospace" font-size="10.5" font-weight="600" fill="#38BDF8">01 · ROUTER 路由分诊</text><text x="42" y="116" font-family="'Inter','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">入口识别 → 派给最合适的专家</text><text x="42" y="134" font-family="'Inter','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.5" fill="#A3A3A3">输入 → 轻量分类器 → 客服 / 退款 / 技术专家</text><text x="42" y="150" font-family="'Inter','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.5" fill="#A3A3A3">优势：省成本、响应快、指令不打架</text></g><g><rect x="472" y="74" width="420" height="110" rx="10" fill="#121212" stroke="rgba(255,255,255,0.28)" stroke-width="1.2"/><rect x="472" y="84" width="3.5" height="90" rx="2" fill="#FF6B2B"/><text x="486" y="96" font-family="'JetBrains Mono','Cascadia Mono',Consolas,monospace" font-size="10.5" font-weight="600" fill="#FF6B2B">02 · SUPERVISOR 主管派单</text><text x="486" y="116" font-family="'Inter','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">主管拆任务 → 多子 Agent 并行调研</text><text x="486" y="134" font-family="'Inter','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.5" fill="#A3A3A3">子 Agent 独立上下文吃掉噪音，只交精炼摘要</text><text x="486" y="150" font-family="'Inter','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.5" fill="#A3A3A3">优势：上下文隔离 + 并行提速</text></g><g><rect x="28" y="198" width="420" height="110" rx="10" fill="#121212" stroke="rgba(255,255,255,0.28)" stroke-width="1.2"/><rect x="28" y="208" width="3.5" height="90" rx="2" fill="#2FD6A3"/><text x="42" y="220" font-family="'JetBrains Mono','Cascadia Mono',Consolas,monospace" font-size="10.5" font-weight="600" fill="#2FD6A3">03 · PIPELINE 流水线</text><text x="42" y="240" font-family="'Inter','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">阶段接力：调研 → 起草 → 排版</text><text x="42" y="258" font-family="'Inter','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.5" fill="#A3A3A3">每一站输出固定 Schema 交给下一站</text><text x="42" y="274" font-family="'Inter','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.5" fill="#A3A3A3">优势：边界清晰、每段可单独评测</text></g><g><rect x="472" y="198" width="420" height="110" rx="10" fill="#121212" stroke="rgba(255,255,255,0.28)" stroke-width="1.2"/><rect x="472" y="208" width="3.5" height="90" rx="2" fill="#A78BFA"/><text x="486" y="220" font-family="'JetBrains Mono','Cascadia Mono',Consolas,monospace" font-size="10.5" font-weight="600" fill="#A78BFA">04 · EVALUATOR-OPTIMIZER</text><text x="486" y="240" font-family="'Inter','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">生成者 + 独立评审挑刺闭环</text><text x="486" y="258" font-family="'Inter','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.5" fill="#A3A3A3">执行员产出 → 挑刺员按清单打分 → 不合格打回</text><text x="486" y="274" font-family="'Inter','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.5" fill="#A3A3A3">优势：显著抬高复杂内容与代码合格率</text></g><rect x="28" y="324" width="864" height="38" rx="8" fill="rgba(248,113,113,0.14)" stroke="#F87171"/><text x="460" y="347" text-anchor="middle" font-family="'Inter','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="12" font-weight="600" fill="#FFFFFF">避坑原则：能单 Agent 做完绝不拆分 · 禁止无秩序角色群聊 · 子 Agent 只回报结构化结论</text>
+</svg>

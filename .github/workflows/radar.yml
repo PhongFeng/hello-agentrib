@@ -1,0 +1,51 @@
+name: Weekly Frontier Tech Radar
+
+on:
+  schedule:
+    - cron: '0 2 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update-radar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Fetch latest official releases and frontier feeds
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/update-radar.mjs
+
+      - name: Verify SSOT build consistency
+        run: node scripts/build.mjs --check
+
+      - name: Create Pull Request for review
+        uses: peter-evans/create-pull-request@v7
+        with:
+          commit-message: 'chore(radar): weekly frontier AI Agent tech radar update'
+          branch: chore/radar-weekly-update
+          delete-branch: true
+          title: 'chore(radar): 本周 AI Agent 前沿技术雷达自动更新'
+          body: |
+            ## 本周自动追踪更新摘要
+
+            本 PR 由 `.github/workflows/radar.yml` 自动生成，拉取了核心 Agent Harness / 协议仓库最新 Releases 与官方技术博客动态，并已同步刷新：
+            - `data/radar.json`
+            - `docs/radar/latest.md`
+            - `README.md`、`llms.txt`、`llms-full.txt`
+            - `site/` 交互式学习站产物
+
+            确认无误后直接合并即可。
+          labels: |
+            tech-radar
+            automated

@@ -1,0 +1,28 @@
+# Hello Agentrib (AI Agent Visual Learning Roadmap)
+
+> Zero-background-friendly, diagram/animation/video-first AI Agent learning hub by Agentrib Studio.
+> Interactive Website: https://agentrib.com/learn/
+> GitHub Repository: https://github.com/PhongFeng/hello-agentrib
+> Official Bilibili Channel: https://space.bilibili.com/1652078084
+> Roadmap Version: v2026.Q4 (Updated 2026-12-22)
+
+## Core Philosophy
+- Visual & animation first: every stage pairs an architectural SVG schematic, an everyday analogy, and <=3 crisp key takeaways.
+- Logic over boilerplate: explain system mechanics, boundaries, and verification checks; direct AI coding agents via copy-paste blueprints instead of hand-coding boilerplate.
+- Living roadmap: updated weekly via automated GitHub Actions Tech Radar PRs.
+
+## Stages
+- [Stage 00: 认识 Agent：什么时候该用、什么时候别用](https://github.com/PhongFeng/hello-agentrib/blob/main/docs/stages/stage-00.md): Chatbot 是只动嘴的顾问，Workflow 是按固定清单干活的流水线，Agent 则是能自己查资料、点工具、看结果再决定下一步的实习生。
+- [Stage 01: Agent 的心跳：循环与工具调用（Tool Use）](https://github.com/PhongFeng/hello-agentrib/blob/main/docs/stages/stage-01.md): 大模型本身像被关在玻璃房里的天才，Tool Schema 就是递进去的“点单表格”——填对格式，房外程序就帮它查天气、算账或改文件，再把结果递回玻璃房。
+- [Stage 02: 上下文工程与记忆：为什么聊久了 AI 会变笨？](https://github.com/PhongFeng/hello-agentrib/blob/main/docs/stages/stage-02.md): Context 窗口是办公桌桌面（面积有限，堆满废纸就找不到重点），短期记忆是便签，长期记忆是带目录的档案柜（按需抽出，不用全摊桌上）。
+- [Stage 03: 现代 Agent 外壳（Harness）：拆解 Claude Code 与 OpenClaw](https://github.com/PhongFeng/hello-agentrib/blob/main/docs/stages/stage-03.md): 大模型是 F1 赛车的发动机，Agent Harness 就是整车底盘、方向盘、刹车、防滚架和仪表盘——没有外壳，裸发动机根本上不了路。
+- [Stage 04: 多智能体协作（Multi-Agent）：分工不是开群闲聊](https://github.com/PhongFeng/hello-agentrib/blob/main/docs/stages/stage-04.md): 好的多智能体像医院分诊台（导诊分流 → 专科医生并行检查 → 主任汇总），坏的多智能体像拉 8 个人进微信群反复“好的收到辛苦了”。
+- [Stage 05: 协议与能力打包：MCP、Skills 与 A2A](https://github.com/PhongFeng/hello-agentrib/blob/main/docs/stages/stage-05.md): MCP 是 AI 世界的 USB-C 通用接口（插上就能连数据库/飞书/GitHub）；Skills 是给员工的岗位 SOP 手册（教它怎么把活干漂亮）；A2A 是不同公司 Agent 之间互通的标准化外交邮件。
+- [Stage 06: 浏览器与电脑操控（Browser & Computer Use）](https://github.com/PhongFeng/hello-agentrib/blob/main/docs/stages/stage-06.md): API 像走员工内部通道（快且稳），Browser/Computer Use 像雇一名操作员盯着屏幕点鼠标——万不得已才点屏幕，而且绝不能把支付密码直接交给它。
+- [Stage 07: 评测、追踪与安全：从 Demo 走向靠谱的关键](https://github.com/PhongFeng/hello-agentrib/blob/main/docs/stages/stage-07.md): Trace 是飞机黑匣子（出事能回放每一秒），Eval 是驾照考题库（每次改动先过考卷再上路），Safety 是防诈骗防火墙（防网页藏暗指令拐跑 AI）。
+- [Stage 08: 指挥 AI 交付上线：从架构蓝图到真实产品](https://github.com/PhongFeng/hello-agentrib/blob/main/docs/stages/stage-08.md): 在 AI 编程时代，你不再是逐块搬砖的泥瓦匠，而是拿着施工蓝图和验收标准的建筑总师：讲清逻辑、划清红线、让 AI 施工、按清单验收。
+
+## Additional Resources
+- [Full Plain-Text Knowledge Pack](https://github.com/PhongFeng/hello-agentrib/blob/main/llms-full.txt): Complete bilingual stage takeaways, anti-patterns, project blueprints, and tech radar.
+- [Living Tech Radar](https://github.com/PhongFeng/hello-agentrib/blob/main/docs/radar/latest.md): Adopt / Trial / Assess / Hold rings and latest releases (15 items).
+- [6-Level Project Ladder](https://agentrib.com/learn/#projects): 6 logic-first blueprints with AI build prompts.

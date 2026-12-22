@@ -1,0 +1,528 @@
+{
+  "updatedAt": "2026-12-22",
+  "roadmapVersion": "2026.Q4",
+  "ringMeta": {
+    "adopt": {
+      "label": {
+        "zh": "ADOPT · 立即掌握",
+        "en": "ADOPT · Learn Now"
+      },
+      "desc": {
+        "zh": "已成为 2026 年生产级 Agent 标配的主流范式与协议。",
+        "en": "Battle-tested standards every builder should adopt today."
+      }
+    },
+    "trial": {
+      "label": {
+        "zh": "TRIAL · 实战试点",
+        "en": "TRIAL · Worth Trying"
+      },
+      "desc": {
+        "zh": "生态快速成熟，适合在新项目中积极探索和验证。",
+        "en": "Fast-maturing capabilities ready for focused pilot projects."
+      }
+    },
+    "assess": {
+      "label": {
+        "zh": "ASSESS · 前沿追踪",
+        "en": "ASSESS · Watch Closely"
+      },
+      "desc": {
+        "zh": "代表下一代演进方向，保持关注并理解核心逻辑即可。",
+        "en": "Next-wave breakthroughs worth tracking conceptually."
+      }
+    },
+    "hold": {
+      "label": {
+        "zh": "HOLD · 谨慎避坑",
+        "en": "HOLD · Avoid / Legacy"
+      },
+      "desc": {
+        "zh": "已被新范式替代或极易在生产环境翻车的旧套路。",
+        "en": "Legacy patterns that reliably break or burn budget in production."
+      }
+    }
+  },
+  "quadrants": [
+    {
+      "id": "radar-harness",
+      "ring": "adopt",
+      "tag": "Harness",
+      "name": {
+        "zh": "Agent Harness 工程外壳",
+        "en": "Agent Harness Engineering"
+      },
+      "summary": {
+        "zh": "围绕模型构建工具契约、沙箱隔离、权限门控、上下文压缩与轨迹回放。",
+        "en": "Deterministic outer loops managing tools, sandboxes, permissions, compaction, and replay."
+      }
+    },
+    {
+      "id": "radar-context",
+      "ring": "adopt",
+      "tag": "Context",
+      "name": {
+        "zh": "上下文工程与 Compaction",
+        "en": "Context Engineering & Compaction"
+      },
+      "summary": {
+        "zh": "用渐进式披露、前缀缓存与状态摘要替代“超长系统提示词”。",
+        "en": "Progressive disclosure, prompt caching, and state compaction instead of giant static prompts."
+      }
+    },
+    {
+      "id": "radar-mcp",
+      "ring": "adopt",
+      "tag": "Protocol",
+      "name": {
+        "zh": "MCP（模型上下文协议）",
+        "en": "MCP (Model Context Protocol)"
+      },
+      "summary": {
+        "zh": "连接模型与外部数据/工具的通用 USB-C 标准。",
+        "en": "The universal USB-C protocol connecting agents to tools and data sources."
+      }
+    },
+    {
+      "id": "radar-skills",
+      "ring": "adopt",
+      "tag": "Packaging",
+      "name": {
+        "zh": "模块化 Skills（SKILL.md）",
+        "en": "Modular Agent Skills (SKILL.md)"
+      },
+      "summary": {
+        "zh": "把垂类工作流与避坑经验打包为按需加载的技能包。",
+        "en": "Reusable domain workflows loaded progressively on demand."
+      }
+    },
+    {
+      "id": "radar-evals",
+      "ring": "adopt",
+      "tag": "Eval",
+      "name": {
+        "zh": "Eval 与 Trace 优先开发",
+        "en": "Eval & Trace-First Development"
+      },
+      "summary": {
+        "zh": "把每个线上 Bug 沉淀为回归考题，用指标而非手感迭代。",
+        "en": "Turn every failure into a regression eval and inspect step-level traces."
+      }
+    },
+    {
+      "id": "radar-mcp-apps",
+      "ring": "trial",
+      "tag": "Protocol",
+      "name": {
+        "zh": "MCP Apps 交互组件",
+        "en": "MCP Apps (Interactive UI)"
+      },
+      "summary": {
+        "zh": "让工具不止返回纯文本，还能直接渲染可交互表单与可视化面板。",
+        "en": "Tools returning sandboxed interactive widgets and visual controls directly in chat."
+      }
+    },
+    {
+      "id": "radar-a2a",
+      "ring": "trial",
+      "tag": "Protocol",
+      "name": {
+        "zh": "A2A 跨智能体协议",
+        "en": "A2A (Agent-to-Agent Protocol)"
+      },
+      "summary": {
+        "zh": "通过 Agent Card 发现能力，实现跨框架、跨系统的安全协作。",
+        "en": "Cross-framework agent discovery and task delegation via Agent Cards."
+      }
+    },
+    {
+      "id": "radar-local-personal",
+      "ring": "trial",
+      "tag": "Harness",
+      "name": {
+        "zh": "本地常驻个人 Agent（OpenClaw 等）",
+        "en": "Local-First Personal Agents (OpenClaw)"
+      },
+      "summary": {
+        "zh": "跨消息渠道、本地优先、具备长期记忆与定时任务的个人助理形态。",
+        "en": "Long-running local-first assistants with cross-channel ingress and persistent memory."
+      }
+    },
+    {
+      "id": "radar-browser",
+      "ring": "trial",
+      "tag": "GUI",
+      "name": {
+        "zh": "浏览器与 Computer Use",
+        "en": "Browser & Computer-Use Agents"
+      },
+      "summary": {
+        "zh": "针对无 API 遗留系统的界面操控，配合域名白名单与人工接管围栏。",
+        "en": "UI automation for legacy web/desktop systems guarded by allowlists and HITL checkpoints."
+      }
+    },
+    {
+      "id": "radar-agentic-rl",
+      "ring": "assess",
+      "tag": "Model",
+      "name": {
+        "zh": "多步强化学习（Agentic RL / GiGPO）",
+        "en": "Multi-Turn Agentic RL (GiGPO)"
+      },
+      "summary": {
+        "zh": "在长程工具调用任务中进行步骤级信用分配，直接强化模型规划能力。",
+        "en": "Step-level credit assignment optimizing multi-turn planning and tool reliability."
+      }
+    },
+    {
+      "id": "radar-self-evolve",
+      "ring": "assess",
+      "tag": "Architecture",
+      "name": {
+        "zh": "轨迹蒸馏与系统自进化",
+        "en": "Trace Distillation & Self-Evolution"
+      },
+      "summary": {
+        "zh": "从真实运行轨迹与失败复盘中自动沉淀新规则与可复用 Skills。",
+        "en": "Distilling reusable skills and rules automatically from live execution traces."
+      }
+    },
+    {
+      "id": "radar-vla",
+      "ring": "assess",
+      "tag": "Embodied",
+      "name": {
+        "zh": "VLA 端侧与具身智能网关",
+        "en": "VLA & Embodied Edge Agents"
+      },
+      "summary": {
+        "zh": "把 Agent 能力从屏幕延伸到智能硬件语音交互与物理设备控制。",
+        "en": "Extending agent control from software screens to voice hardware and physical actuators."
+      }
+    },
+    {
+      "id": "radar-hold-roleplay",
+      "ring": "hold",
+      "tag": "Anti-Pattern",
+      "name": {
+        "zh": "无护栏角色扮演多 Agent 群聊",
+        "en": "Unbounded Role-Play Multi-Agent Chats"
+      },
+      "summary": {
+        "zh": "大量无效寒暄、延迟飙升、状态失控，已逐步被结构化路由与图编排取代。",
+        "en": "High latency, compounding drift, and wasted tokens — superseded by explicit coordination."
+      }
+    },
+    {
+      "id": "radar-hold-megaprompt",
+      "ring": "hold",
+      "tag": "Anti-Pattern",
+      "name": {
+        "zh": "万字全量堆砌系统提示词",
+        "en": "Monolithic Unpruned Mega-Prompts"
+      },
+      "summary": {
+        "zh": "引发上下文腐烂与指令冲突，应拆分为精简核心指令 + 按需 Skills。",
+        "en": "Causes context rot and conflicting rules — split into lean core instructions + on-demand Skills."
+      }
+    },
+    {
+      "id": "radar-hold-vibeeval",
+      "ring": "hold",
+      "tag": "Anti-Pattern",
+      "name": {
+        "zh": "零评测靠手感上线的套壳 Demo",
+        "en": "Eval-Free Vibe-Checked Demos"
+      },
+      "summary": {
+        "zh": "模型微调或上游更新即悄悄劣化，缺乏可复现验收门禁无法落地。",
+        "en": "Silently regresses on every change without a repeatable golden eval suite."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "type": "github-release",
+      "repo": "anthropics/claude-code",
+      "tag": "Harness",
+      "label": "Claude Code"
+    },
+    {
+      "type": "github-release",
+      "repo": "openai/codex",
+      "tag": "Harness",
+      "label": "OpenAI Codex"
+    },
+    {
+      "type": "github-release",
+      "repo": "openclaw/openclaw",
+      "tag": "Harness",
+      "label": "OpenClaw"
+    },
+    {
+      "type": "github-release",
+      "repo": "modelcontextprotocol/modelcontextprotocol",
+      "tag": "Protocol",
+      "label": "MCP Spec"
+    },
+    {
+      "type": "github-release",
+      "repo": "langchain-ai/langgraph",
+      "tag": "Orchestration",
+      "label": "LangGraph"
+    },
+    {
+      "type": "github-release",
+      "repo": "huggingface/smolagents",
+      "tag": "Framework",
+      "label": "smolagents"
+    },
+    {
+      "type": "github-release",
+      "repo": "browser-use/browser-use",
+      "tag": "GUI",
+      "label": "browser-use"
+    },
+    {
+      "type": "rss",
+      "url": "https://huggingface.co/blog/feed.xml",
+      "tag": "Ecosystem",
+      "label": "Hugging Face Blog",
+      "keywords": [
+        "agent",
+        "mcp",
+        "tool",
+        "smolagents",
+        "skill",
+        "eval"
+      ]
+    }
+  ],
+  "feed": [
+    {
+      "id": "gh-openai-codex-rust-v0.180.0-alpha.22",
+      "date": "2026-12-22",
+      "source": "OpenAI Codex (GitHub)",
+      "tag": "Harness",
+      "title": {
+        "zh": "OpenAI Codex 发布 rust-v0.180.0-alpha.22",
+        "en": "OpenAI Codex released rust-v0.180.0-alpha.22"
+      },
+      "summary": {
+        "zh": "Release 0.180.0-alpha.22",
+        "en": "Release 0.180.0-alpha.22"
+      },
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.22"
+    },
+    {
+      "id": "gh-anthropics-claude-code-v2.1.354",
+      "date": "2026-12-21",
+      "source": "Claude Code (GitHub)",
+      "tag": "Harness",
+      "title": {
+        "zh": "Claude Code 发布 v2.1.354",
+        "en": "Claude Code released v2.1.354"
+      },
+      "summary": {
+        "zh": "What's changed Added Claude Opus 5.6 ( claude-opus-5-6 ), now the default Opus model on most plans and providers — 1M context, $4/$20 per Mtok Added Claude Son…",
+        "en": "What's changed Added Claude Opus 5.6 ( claude-opus-5-6 ), now the default Opus model on most plans and providers — 1M context, $4/$20 per Mtok Added Claude Son…"
+      },
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.354"
+    },
+    {
+      "id": "gh-openclaw-openclaw-openclaw-2026.12.18-beta.3",
+      "date": "2026-12-21",
+      "source": "OpenClaw (GitHub)",
+      "tag": "Harness",
+      "title": {
+        "zh": "OpenClaw 发布 openclaw 2026.12.18-beta.3",
+        "en": "OpenClaw released openclaw 2026.12.18-beta.3"
+      },
+      "summary": {
+        "zh": "2026.12.18-beta.3 Highlights When a model runs out of quota, a compatible fallback can continue from recorded tool results without repeating completed work or …",
+        "en": "2026.12.18-beta.3 Highlights When a model runs out of quota, a compatible fallback can continue from recorded tool results without repeating completed work or …"
+      },
+      "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.18-beta.3"
+    },
+    {
+      "id": "rss-aHR0cHM6Ly9odWdn",
+      "date": "2026-12-21",
+      "source": "Hugging Face Blog",
+      "tag": "Ecosystem",
+      "title": {
+        "zh": "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano",
+        "en": "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano"
+      },
+      "summary": {
+        "zh": "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano",
+        "en": "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano"
+      },
+      "url": "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck"
+    },
+    {
+      "id": "gh-langchain-ai-langgraph-langgraph==1.3.5",
+      "date": "2026-12-18",
+      "source": "LangGraph (GitHub)",
+      "tag": "Orchestration",
+      "title": {
+        "zh": "LangGraph 发布 langgraph==1.3.5",
+        "en": "LangGraph released langgraph==1.3.5"
+      },
+      "summary": {
+        "zh": "Changes since 1.3.4 release(prebuilt): 1.2.0, langgraph 1.3.5 ( 10228 )",
+        "en": "Changes since 1.3.4 release(prebuilt): 1.2.0, langgraph 1.3.5 ( 10228 )"
+      },
+      "url": "https://github.com/langchain-ai/langgraph/releases/tag/1.3.5"
+    },
+    {
+      "id": "rss-aHR0cHM6Ly9odWdn",
+      "date": "2026-12-18",
+      "source": "Hugging Face Blog",
+      "tag": "Ecosystem",
+      "title": {
+        "zh": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
+        "en": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level"
+      },
+      "summary": {
+        "zh": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
+        "en": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level"
+      },
+      "url": "https://huggingface.co/blog/qwen4-harness-adapters"
+    },
+    {
+      "id": "rss-aHR0cHM6Ly9odWdn",
+      "date": "2026-12-17",
+      "source": "Hugging Face Blog",
+      "tag": "Ecosystem",
+      "title": {
+        "zh": "Mapping the AI Evaluation Ecosystem: Expertise, Access and Openness",
+        "en": "Mapping the AI Evaluation Ecosystem: Expertise, Access and Openness"
+      },
+      "summary": {
+        "zh": "Mapping the AI Evaluation Ecosystem: Expertise, Access and Openness",
+        "en": "Mapping the AI Evaluation Ecosystem: Expertise, Access and Openness"
+      },
+      "url": "https://huggingface.co/blog/mapping-evaluation-ecosystem"
+    },
+    {
+      "id": "gh-huggingface-smolagents-v1.26.1",
+      "date": "2026-12-16",
+      "source": "smolagents (GitHub)",
+      "tag": "Framework",
+      "title": {
+        "zh": "smolagents 发布 v1.26.1",
+        "en": "smolagents released v1.26.1"
+      },
+      "summary": {
+        "zh": "Bug Fixes 🐛 Load tokenizer and processor from the same revision as the model by @albertvillanova in c20e3af1 Only upload files for file-type parameters in Too…",
+        "en": "Bug Fixes 🐛 Load tokenizer and processor from the same revision as the model by @albertvillanova in c20e3af1 Only upload files for file-type parameters in Too…"
+      },
+      "url": "https://github.com/huggingface/smolagents/releases/tag/v1.26.1"
+    },
+    {
+      "id": "seed-anthropic-effective",
+      "date": "2026-12-15",
+      "source": "Anthropic Engineering",
+      "tag": "Architecture",
+      "title": {
+        "zh": "核心基准：Building Effective Agents & Context Engineering 仍是首选起点",
+        "en": "Baseline: Building Effective Agents & Context Engineering remain the gold standard"
+      },
+      "summary": {
+        "zh": "坚持“能用简单循环解决就别堆重型框架”，把精力放在工具说明书、上下文洁净度与验证闭环。",
+        "en": "Favor composable loops, crisp tool specs, clean context curation, and tight verification over heavy abstractions."
+      },
+      "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+    },
+    {
+      "id": "seed-mcp-standard",
+      "date": "2026-12-10",
+      "source": "Model Context Protocol",
+      "tag": "Protocol",
+      "title": {
+        "zh": "MCP 与 Skills 分工定型：接口归协议，方法论归技能包",
+        "en": "MCP + Skills separation solidifies: protocols for I/O, Skills for workflows"
+      },
+      "summary": {
+        "zh": "主流 Agent 宿主已普遍原生支持 MCP 工具接入与渐进式 SKILL.md 能力发现。",
+        "en": "Leading harnesses converge on native MCP connectivity paired with progressive SKILL.md discovery."
+      },
+      "url": "https://modelcontextprotocol.io/introduction"
+    },
+    {
+      "id": "gh-browser-use-browser-use-1.0.12",
+      "date": "2026-12-08",
+      "source": "browser-use (GitHub)",
+      "tag": "GUI",
+      "title": {
+        "zh": "browser-use 发布 1.0.12",
+        "en": "browser-use released 1.0.12"
+      },
+      "summary": {
+        "zh": "Stealth browser infrastructure for AI agents. The action highlight is drawn with the DevTools overlay, not an element injected into the page: pages and their s…",
+        "en": "Stealth browser infrastructure for AI agents. The action highlight is drawn with the DevTools overlay, not an element injected into the page: pages and their s…"
+      },
+      "url": "https://github.com/browser-use/browser-use/releases/tag/1.0.12"
+    },
+    {
+      "id": "seed-harness-wave",
+      "date": "2026-12-05",
+      "source": "Open-Source Ecosystem",
+      "tag": "Harness",
+      "title": {
+        "zh": "Harness 工程成为焦点：Claude Code、Codex 与 OpenClaw 确立现代范式",
+        "en": "Harness engineering takes center stage across Claude Code, Codex & OpenClaw"
+      },
+      "summary": {
+        "zh": "沙箱隔离、权限门控（HITL）、上下文压缩与任务回放成为衡量 Agent 工程成熟度的硬指标。",
+        "en": "Sandboxing, HITL permission gates, compaction, and trace replay now define production readiness."
+      },
+      "url": "https://github.com/anthropics/claude-code"
+    },
+    {
+      "id": "seed-a2a-spec",
+      "date": "2026-11-28",
+      "source": "A2A Protocol",
+      "tag": "Protocol",
+      "title": {
+        "zh": "A2A 规范持续推进跨智能体互操作与 Agent Card 能力声明",
+        "en": "A2A advances cross-agent discovery and standardized Agent Cards"
+      },
+      "summary": {
+        "zh": "为跨团队、跨异构框架的 Agent 协作建立统一的任务生命周期与流式回传标准。",
+        "en": "Standardizes task lifecycles and streaming updates across heterogeneous multi-agent deployments."
+      },
+      "url": "https://a2a-protocol.org/"
+    },
+    {
+      "id": "seed-eval-flywheel",
+      "date": "2026-11-20",
+      "source": "Production Engineering",
+      "tag": "Eval",
+      "title": {
+        "zh": "评测先行：从线上 Trace 自动反哺 Golden Eval 回归集",
+        "en": "Eval-first workflows: turning live traces into automated regression suites"
+      },
+      "summary": {
+        "zh": "每周通过 GitHub Actions 自动运行雷达更新与验收回归，确保学习路线与生产系统同步演进。",
+        "en": "Continuous trace capture and automated regression checks keep both agents and learning tracks current."
+      },
+      "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents"
+    },
+    {
+      "id": "gh-modelcontextprotocol-modelcontextprotocol-2026-07-28",
+      "date": "2026-07-28",
+      "source": "MCP Spec (GitHub)",
+      "tag": "Protocol",
+      "title": {
+        "zh": "MCP Spec 发布 2026-07-28",
+        "en": "MCP Spec released 2026-07-28"
+      },
+      "summary": {
+        "zh": "This release marks the stable release of the 2026-07-28 revision of the Model Context Protocol. The specification is available on the official Model Context Pr…",
+        "en": "This release marks the stable release of the 2026-07-28 revision of the Model Context Protocol. The specification is available on the official Model Context Pr…"
+      },
+      "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/releases/tag/2026-07-28"
+    }
+  ]
+}

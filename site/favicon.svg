@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <title>Agentrib</title>
+  <rect width="64" height="64" rx="14" fill="#FFFFFF"/>
+  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="13.25" stroke="#000000" stroke-opacity="0.14" stroke-width="1.5"/>
+  <path d="M25.7 12.68H33.68L20.24 51.32H12.26L25.7 12.68Z" fill="#000000"/>
+  <path d="M35.108 19.4H40.652L43.424 27.38H32.336L35.108 19.4Z" fill="#000000"/>
+  <path d="M30.992 31.37H44.768L47.54 39.35H28.22L30.992 31.37Z" fill="#DF4F16"/>
+  <path d="M26.792 43.34H48.968L51.74 51.32H24.02L26.792 43.34Z" fill="#000000"/>
+</svg>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 380" width="920" height="380" role="img" aria-label="Stage 07: Trace、Eval 与 Safety 三大可靠性支柱">
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(0,0,0,0.045)" stroke-width="1"/>
+    </pattern>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#6B6B6B"/>
+    </marker>
+    <marker id="arr-brand" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#C23E0B"/>
+    </marker>
+    <marker id="arr-c1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0D7F5C"/>
+    </marker>
+    <marker id="arr-danger" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#B91C1C"/>
+    </marker>
+  </defs>
+  <rect width="920" height="380" rx="12" fill="#FFFFFF"/>
+  <rect width="920" height="380" rx="12" fill="url(#grid)"/>
+  <rect x="0.5" y="0.5" width="919" height="379" rx="12" fill="none" stroke="rgba(0,0,0,0.14)"/>
+  <g transform="translate(28, 22)">
+    <g transform="scale(0.36)">
+      <path d="M24.5 9H34L18 55H8.5L24.5 9Z" fill="#000000"/>
+      <path d="M35.7 17H42.3L45.6 26.5H32.4L35.7 17Z" fill="#000000"/>
+      <path d="M30.8 31.25H47.2L50.5 40.75H27.5L30.8 31.25Z" fill="#DF4F16"/>
+      <path d="M25.8 45.5H52.2L55.5 55H22.5L25.8 45.5Z" fill="#000000"/>
+    </g>
+    <text x="32" y="16" font-family="'JetBrains Mono','Cascadia Mono',Consolas,monospace" font-size="11" font-weight="600" letter-spacing="1.2" fill="#C23E0B">STAGE 07 · EVALUATION, TRACING &amp; SAFETY</text>
+    <text x="864" y="16" text-anchor="end" font-family="'Inter','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="12" fill="#6B6B6B">没有黑匣子和考卷的 Agent 只是抽奖机</text>
+  </g>
+  <line x1="28" y1="54" x2="892" y2="54" stroke="rgba(0,0,0,0.14)"/>
+  <g><rect x="28" y="78" width="276" height="214" rx="10" fill="rgba(3,105,161,0.10)" stroke="#0369A1" stroke-width="1.2"/><rect x="28" y="88" width="3.5" height="194" rx="2" fill="#0369A1"/><text x="42" y="100" font-family="'JetBrains Mono','Cascadia Mono',Consolas,monospace" font-size="10.5" font-weight="600" fill="#0369A1">PILLAR 01 · TRACE 黑匣子</text><text x="42" y="120" font-family="'Inter','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="13.5" font-weight="700" fill="#000000">全链路可观测追踪</text><text x="42" y="138" font-family="'Inter','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.5" fill="#4A4A4A">记录每一步的完整现场：</text><text x="42" y="154" font-family="'Inter','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.5" fill="#4A4A4A">• 喂给模型的上下文快照</text><text x="42" y="170" font-family="'Inter','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.5" fill="#4A4A4A">• 工具入参、出参与报错</text><text x="42" y="186" font-family="'Inter','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.5" fill="#4A4A4A">• 步数、耗时与 Token 账单</text><text x="42" y="202" font-family="'Inter','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.5" fill="#4A4A4A"></text><text x="42" y="218" font-family="'Inter','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.5" fill="#4A4A4A">价值：翻车 10 秒定位病根</text></g><g><rect x="322" y="78" width="276" height="214" rx="10" fill="rgba(13,127,92,0.10)" stroke="#0D7F5C" stroke-width="1.2"/><rect x="322" y="88" width="3.5" height="194" rx="2" fill="#0D7F5C"/><text x="336" y="100" font-family="'JetBrains Mono','Cascadia Mono',Consolas,monospace" font-size="10.5" font-weight="600" fill="#0D7F5C">PILLAR 02 · EVAL 回归考卷</text><text x="336" y="120" font-family="'Inter','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="13.5" font-weight="700" fill="#000000">20–50 道真实业务测试集</text><text x="336" y="138" font-family="'Inter','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.5" fill="#4A4A4A">每次改模型/提示词必跑考卷：</text><text x="336" y="154" font-family="'Inter','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.5" fill="#4A4A4A">• 硬断言：Schema、工具、预算</text><text x="336" y="170" font-family="'Inter','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.5" fill="#4A4A4A">• 软打分：LLM-as-a-Judge</text><text x="336" y="186" font-family="'Inter','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.5" fill="#4A4A4A">• 线上每出 1 个 Bug 立刻入题库</text><text x="336" y="202" font-family="'Inter','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.5" fill="#4A4A4A"></text><text x="336" y="218" font-family="'Inter','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.5" fill="#4A4A4A">价值：告别凭感觉调参</text></g><g><rect x="616" y="78" width="276" height="214" rx="10" fill="rgba(185,28,28,0.10)" stroke="#B91C1C" stroke-width="1.2"/><rect x="616" y="88" width="3.5" height="194" rx="2" fill="#B91C1C"/><text x="630" y="100" font-family="'JetBrains Mono','Cascadia Mono',Consolas,monospace" font-size="10.5" font-weight="600" fill="#B91C1C">PILLAR 03 · SAFETY 防火墙</text><text x="630" y="120" font-family="'Inter','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="13.5" font-weight="700" fill="#000000">防提示注入与最小权限</text><text x="630" y="138" font-family="'Inter','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.5" fill="#4A4A4A">外部网页/PDF/邮件皆不可信：</text><text x="630" y="154" font-family="'Inter','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.5" fill="#4A4A4A">• 隔离“数据内容”与“系统指令”</text><text x="630" y="170" font-family="'Inter','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.5" fill="#4A4A4A">• 敏感外发/删除强制人工确认</text><text x="630" y="186" font-family="'Inter','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.5" fill="#4A4A4A">• 密钥绝不放进模型上下文</text><text x="630" y="202" font-family="'Inter','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.5" fill="#4A4A4A"></text><text x="630" y="218" font-family="'Inter','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.5" fill="#4A4A4A">价值：防止 AI 被暗指令拐跑</text></g><rect x="28" y="310" width="864" height="46" rx="10" fill="#F2F2F2" stroke="rgba(0,0,0,0.28)"/><text x="460" y="338" text-anchor="middle" font-family="'Inter','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="12.5" font-weight="700" fill="#000000">上线铁律：Trace 查问题 → 沉淀为 Eval 题 → 过安全防线 → 绿灯才发布</text>
+</svg>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 380" width="920" height="380" role="img" aria-label="Stage 01: Agent 执行循环与工具调用闭环">
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(0,0,0,0.045)" stroke-width="1"/>
+    </pattern>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#6B6B6B"/>
+    </marker>
+    <marker id="arr-brand" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#C23E0B"/>
+    </marker>
+    <marker id="arr-c1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0D7F5C"/>
+    </marker>
+    <marker id="arr-danger" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#B91C1C"/>
+    </marker>
+  </defs>
+  <rect width="920" height="380" rx="12" fill="#FFFFFF"/>
+  <rect width="920" height="380" rx="12" fill="url(#grid)"/>
+  <rect x="0.5" y="0.5" width="919" height="379" rx="12" fill="none" stroke="rgba(0,0,0,0.14)"/>
+  <g transform="translate(28, 22)">
+    <g transform="scale(0.36)">
+      <path d="M24.5 9H34L18 55H8.5L24.5 9Z" fill="#000000"/>
+      <path d="M35.7 17H42.3L45.6 26.5H32.4L35.7 17Z" fill="#000000"/>
+      <path d="M30.8 31.25H47.2L50.5 40.75H27.5L30.8 31.25Z" fill="#DF4F16"/>
+      <path d="M25.8 45.5H52.2L55.5 55H22.5L25.8 45.5Z" fill="#000000"/>
+    </g>
+    <text x="32" y="16" font-family="'JetBrains Mono','Cascadia Mono',Consolas,monospace" font-size="11" font-weight="600" letter-spacing="1.2" fill="#C23E0B">STAGE 01 · AGENT LOOP &amp; TOOL USE</text>
+    <text x="864" y="16" text-anchor="end" font-family="'Inter','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="12" fill="#6B6B6B">大模型只填“点单表”，外层程序负责校验与执行</text>
+  </g>
+  <line x1="28" y1="54" x2="892" y2="54" stroke="rgba(0,0,0,0.14)"/>
+  <g><rect x="28" y="92" width="168" height="108" rx="10" fill="#FFFFFF" stroke="rgba(0,0,0,0.28)" stroke-width="1.2"/><rect x="28" y="102" width="3.5" height="88" rx="2" fill="#000000"/><text x="42" y="114" font-family="'JetBrains Mono','Cascadia Mono',Consolas,monospace" font-size="10.5" font-weight="600" fill="#000000">00 · INPUT</text><text x="42" y="134" font-family="'Inter','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="13.5" font-weight="700" fill="#000000">用户目标</text><text x="42" y="152" font-family="'Inter','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.5" fill="#4A4A4A">自然语言需求</text><text x="42" y="168" font-family="'Inter','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.5" fill="#4A4A4A">+ 可用工具说明书</text><text x="42" y="184" font-family="'Inter','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.5" fill="#4A4A4A">(Tool Schema)</text></g><line x1="196" y1="146" x2="232" y2="146" stroke="#C23E0B" stroke-width="2" marker-end="url(#arr-brand)"/><g><rect x="234" y="80" width="210" height="132" rx="10" fill="rgba(196,65,14,0.09)" stroke="rgba(196,65,14,0.45)" stroke-width="1.2"/><rect x="234" y="90" width="3.5" height="112" rx="2" fill="#C23E0B"/><text x="248" y="102" font-family="'JetBrains Mono','Cascadia Mono',Consolas,monospace" font-size="10.5" font-weight="600" fill="#C23E0B">01 · THINK (LLM)</text><text x="248" y="122" font-family="'Inter','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="13.5" font-weight="700" fill="#000000">大模型决策大脑</text><text x="248" y="140" font-family="'Inter','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.5" fill="#4A4A4A">观察当前上下文</text><text x="248" y="156" font-family="'Inter','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.5" fill="#4A4A4A">判断：直接回答</text><text x="248" y="172" font-family="'Inter','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.5" fill="#4A4A4A">还是输出 JSON 调用工具？</text></g><line x1="444" y1="146" x2="480" y2="146" stroke="#C23E0B" stroke-width="2" marker-end="url(#arr-brand)"/><g><rect x="482" y="80" width="184" height="132" rx="10" fill="#FFFFFF" stroke="rgba(0,0,0,0.28)" stroke-width="1.2"/><rect x="482" y="90" width="3.5" height="112" rx="2" fill="#0369A1"/><text x="496" y="102" font-family="'JetBrains Mono','Cascadia Mono',Consolas,monospace" font-size="10.5" font-weight="600" fill="#0369A1">02 · SCHEMA GATE</text><text x="496" y="122" font-family="'Inter','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="13.5" font-weight="700" fill="#000000">参数严格校验</text><text x="496" y="140" font-family="'Inter','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.5" fill="#4A4A4A">检查工具名与类型</text><text x="496" y="156" font-family="'Inter','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.5" fill="#4A4A4A">防胡乱传参</text><text x="496" y="172" font-family="'Inter','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.5" fill="#4A4A4A">控制步数上限 ≤ N</text></g><line x1="666" y1="120" x2="704" y2="120" stroke="#0D7F5C" stroke-width="2" marker-end="url(#arr-c1)"/><g><rect x="706" y="74" width="186" height="96" rx="10" fill="rgba(13,127,92,0.10)" stroke="#0D7F5C" stroke-width="1.2"/><rect x="706" y="84" width="3.5" height="76" rx="2" fill="#0D7F5C"/><text x="720" y="96" font-family="'JetBrains Mono','Cascadia Mono',Consolas,monospace" font-size="10.5" font-weight="600" fill="#0D7F5C">03 · ACT (PASS)</text><text x="720" y="116" font-family="'Inter','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="13.5" font-weight="700" fill="#000000">执行外部工具</text><text x="720" y="134" font-family="'Inter','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.5" fill="#4A4A4A">查接口 / 算账 / 读文件</text><text x="720" y="150" font-family="'Inter','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.5" fill="#4A4A4A">截取精简结果回填</text></g><path d="M 574 212 L 574 270 L 444 270" fill="none" stroke="#B91C1C" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arr-danger)"/><g><rect x="234" y="228" width="208" height="84" rx="10" fill="rgba(185,28,28,0.10)" stroke="#B91C1C" stroke-width="1.2"/><rect x="234" y="238" width="3.5" height="64" rx="2" fill="#B91C1C"/><text x="248" y="250" font-family="'JetBrains Mono','Cascadia Mono',Consolas,monospace" font-size="10.5" font-weight="600" fill="#B91C1C">ERROR RECOVERY</text><text x="248" y="270" font-family="'Inter','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="13.5" font-weight="700" fill="#000000">报错自救闭环</text><text x="248" y="288" font-family="'Inter','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.5" fill="#4A4A4A">把明确报错喂回大脑</text><text x="248" y="304" font-family="'Inter','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.5" fill="#4A4A4A">下一轮自动修正参数重试</text></g><line x1="338" y1="228" x2="338" y2="214" stroke="#B91C1C" stroke-width="1.8" marker-end="url(#arr-danger)"/><path d="M 799 170 L 799 334 L 112 334 L 112 204" fill="none" stroke="#0D7F5C" stroke-width="1.8" marker-end="url(#arr-c1)"/><g>
+    <rect x="356" y="320" width="268" height="28" rx="14" fill="#FFFFFF" stroke="#0D7F5C"/>
+    <text x="490" y="338" text-anchor="middle" font-family="'Inter','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.5" font-weight="600" fill="#0D7F5C">04 · OBSERVE 观测结果回填上下文 → 下一轮</text>
+  </g><g>
+    <rect x="706" y="214" width="186" height="34" rx="17" fill="#F2F2F2" stroke="rgba(0,0,0,0.28)"/>
+    <text x="799" y="235" text-anchor="middle" font-family="'Inter','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.5" font-weight="600" fill="#000000">无需工具 → 输出最终答案 ✓</text>
+  </g>
+</svg>

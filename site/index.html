@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="zh-CN" data-page="learn" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hello Agentrib｜零基础图解 AI Agent 学习路线</title>
+<meta name="description" content="零基础友好、图解与交互动画优先的 AI Agent 学习路线：9 阶段架构图解、4 个交互式逻辑微模拟器、B站与 YouTube 双轨视频精选、6 级 AI 协作实战蓝图与每周自动前沿技术雷达。">
+<link rel="canonical" href="https://agentrib.com/learn/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Agentrib">
+<meta property="og:title" content="Hello Agentrib｜零基础图解 AI Agent 学习路线">
+<meta property="og:description" content="少文字、重图解、玩动画、看视频：面向 AI 协作时代的零基础 Agent 学习流程。">
+<meta property="og:url" content="https://agentrib.com/learn/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Red+Hat+Display:wght@600;700&display=swap">
+<link rel="stylesheet" href="learn.css">
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('agentrib:theme');
+    if (t === 'dark' || t === 'light') {
+      document.documentElement.setAttribute('data-theme', t);
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.setAttribute('content', t === 'dark' ? '#000000' : '#FFFFFF');
+    }
+    var l = localStorage.getItem('agentrib:lang');
+    if (l === 'en' || l === 'zh') {
+      document.documentElement.lang = l === 'en' ? 'en' : 'zh-CN';
+    }
+  } catch (e) {}
+})();
+</script>
+</head>
+<body>
+
+<a class="skip-link" href="#main" data-ui="skip">跳到正文内容</a>
+
+<div class="bg" aria-hidden="true">
+  <div class="bg__grid"></div>
+  <div class="bg__sheen"></div>
+</div>
+
+<header class="nav" id="top-nav">
+  <div class="nav__inner">
+    <div class="nav__brand-group">
+      <a class="logo" href="https://agentrib.com/" id="home-link" aria-label="Agentrib">
+        <svg class="logo__svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path class="rib-primary" d="M24.5 9H34L18 55H8.5L24.5 9Z"/>
+          <path class="rib-primary" d="M35.7 17H42.3L45.6 26.5H32.4L35.7 17Z"/>
+          <path class="rib-core" d="M30.8 31.25H47.2L50.5 40.75H27.5L30.8 31.25Z"/>
+          <path class="rib-primary" d="M25.8 45.5H52.2L55.5 55H22.5L25.8 45.5Z"/>
+        </svg>
+        <span>Agentrib</span>
+      </a>
+      <span class="nav__sep" aria-hidden="true">/</span>
+      <a class="nav__subbrand" href="#top" data-ui="brand.learn">Learn</a>
+    </div>
+
+    <nav class="nav__links" aria-label="学习导航">
+      <a href="#roadmap" data-ui="nav.roadmap">全景路线</a>
+      <a href="#simulators" data-ui="nav.simulators">交互动画</a>
+      <a href="#videos" data-ui="nav.videos">视频精选</a>
+      <a href="#projects" data-ui="nav.projects">实战蓝图</a>
+      <a href="#radar" data-ui="nav.radar">技术雷达</a>
+    </nav>
+
+    <div class="nav__actions">
+      <a class="progress-pill" href="#stage-inspector" id="nav-progress-pill" title="查看我的学习进度">
+        <span class="progress-pill__dot" aria-hidden="true"></span>
+        <span id="nav-progress-text">0 / 27</span>
+      </a>
+
+      <button type="button" class="icon-btn" id="theme-toggle" aria-label="切换到纯黑主题" aria-pressed="false">
+        <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+        <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+        </svg>
+      </button>
+
+      <div class="lang" role="group" aria-label="语言切换">
+        <button type="button" id="lang-zh" class="on" aria-pressed="true">中</button>
+        <button type="button" id="lang-en" aria-pressed="false">EN</button>
+      </div>
+
+      <button type="button" class="icon-btn nav__menu-btn" id="nav-menu-btn" aria-label="打开导航菜单" aria-expanded="false" aria-controls="nav-drawer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="nav__drawer" id="nav-drawer">
+    <nav class="nav__drawer-links" aria-label="移动端导航">
+      <a href="#roadmap" data-ui="nav.roadmap">全景路线</a>
+      <a href="#simulators" data-ui="nav.simulators">交互动画</a>
+      <a href="#videos" data-ui="nav.videos">视频精选</a>
+      <a href="#projects" data-ui="nav.projects">实战蓝图</a>
+      <a href="#radar" data-ui="nav.radar">技术雷达</a>
+    </nav>
+  </div>
+  <div class="nav__progress" id="nav-scroll-progress"></div>
+</header>
+
+<main id="main">
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="hero__top">
+      <div class="eyebrow-pill">
+        <span class="eyebrow-pill__dot" aria-hidden="true"></span>
+        <span id="hero-eyebrow">HELLO AGENTRIB · 零基础视觉版 AI AGENT 学习流 · v2026.Q4</span>
+      </div>
+      <h1>
+        <span data-ui="hero.h1.pre">用</span><em data-ui="hero.h1.em1">图解、动画与视频</em><span data-ui="hero.h1.mid">，从零看懂 </span><em data-ui="hero.h1.em2">AI Agent</em><span data-ui="hero.h1.post">。</span>
+      </h1>
+      <p class="hero__sub" data-ui="hero.sub">
+        告别枯燥代码墙与万字长文。先用生活类比和交互动画吃透底层逻辑，再配 B 站/YouTube 双轨精讲，最后直接指挥 AI 编程助手做出能上线的 Agent。
+      </p>
+      <div class="hero__cta">
+        <a class="btn btn--main" href="#stage-inspector" data-ui="hero.cta1">开始看图学 Stage 00</a>
+        <a class="btn btn--ghost" href="#simulators" data-ui="hero.cta2">直接玩 4 个交互动画</a>
+        <a class="btn btn--ghost" href="https://space.bilibili.com/1652078084" target="_blank" rel="noopener noreferrer" data-ui="hero.cta3">Agentrib B 站频道 ↗</a>
+        <a class="btn btn--subtle" href="https://github.com/PhongFeng/hello-agentrib" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </div>
+
+    <!-- Persona Selector -->
+    <div class="persona-bar" id="persona-bar" role="group" aria-label="按目标筛选推荐路径"></div>
+
+    <!-- Interactive Panoramic Visual Roadmap -->
+    <div class="roadmap-board" id="roadmap" aria-label="9 阶段全景路线图"></div>
+  </section>
+
+  <!-- SECTION 01: STAGE VISUAL INSPECTOR -->
+  <section class="section" id="stage-inspector" aria-labelledby="inspector-heading">
+    <div class="section__head section__head--row">
+      <div>
+        <div class="section__k">01 / Visual Stage Inspector</div>
+        <h2 id="inspector-heading" data-ui="sec.inspector.h2">一图看懂当前阶段</h2>
+        <p class="section__sub" data-ui="sec.inspector.sub">点上方路线图或下方数字编号切换阶段；每页坚持“1 张架构图 + 1 句类比 + 3 条核心要点”。</p>
+      </div>
+      <div class="progress-tools">
+        <div class="progress-meter">
+          <span class="progress-meter__label" id="global-progress-label">总体进度 0%</span>
+          <div class="progress-meter__track"><div class="progress-meter__fill" id="global-progress-fill"></div></div>
+        </div>
+        <div class="progress-btns">
+          <button type="button" class="mini-btn" id="btn-export-progress" data-ui="progress.export">导出进度</button>
+          <button type="button" class="mini-btn" id="btn-import-progress" data-ui="progress.import">导入</button>
+          <input type="file" id="input-import-progress" accept="application/json" hidden>
+          <button type="button" class="mini-btn mini-btn--danger" id="btn-reset-progress" data-ui="progress.reset">重置</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage-rail" id="stage-rail" role="tablist" aria-label="选择学习阶段"></div>
+
+    <article class="stage-card" id="stage-card" aria-live="polite"></article>
+  </section>
+
+  <!-- SECTION 02: 4 INTERACTIVE ANIMATED MICRO-SIMULATORS -->
+  <section class="section" id="simulators" aria-labelledby="simulators-heading">
+    <div class="section__head">
+      <div class="section__k">02 / Interactive Animations</div>
+      <h2 id="simulators-heading" data-ui="sec.sim.h2">交互式逻辑微模拟器</h2>
+      <p class="section__sub" data-ui="sec.sim.sub">不用写代码，亲手点几下按钮，直观看见 Agent 循环、上下文压缩、权限拦截与多智能体分工到底如何运转。</p>
+    </div>
+
+    <div class="sim-shell">
+      <div class="sim-tabs" role="tablist" aria-label="选择交互微模拟器">
+        <button type="button" class="sim-tab is-active" data-sim="loop" role="tab" aria-selected="true">
+          <span class="sim-tab__num">01</span>
+          <span class="sim-tab__label" data-ui="sim.tab.loop">Agent 循环与报错自救</span>
+        </button>
+        <button type="button" class="sim-tab" data-sim="context" role="tab" aria-selected="false">
+          <span class="sim-tab__num">02</span>
+          <span class="sim-tab__label" data-ui="sim.tab.context">上下文膨胀与压缩</span>
+        </button>
+        <button type="button" class="sim-tab" data-sim="harness" role="tab" aria-selected="false">
+          <span class="sim-tab__num">03</span>
+          <span class="sim-tab__label" data-ui="sim.tab.harness">Harness / MCP / 权限门控</span>
+        </button>
+        <button type="button" class="sim-tab" data-sim="multiagent" role="tab" aria-selected="false">
+          <span class="sim-tab__num">04</span>
+          <span class="sim-tab__label" data-ui="sim.tab.multiagent">多智能体 4 拓扑对比</span>
+        </button>
+      </div>
+
+      <div class="sim-body" id="sim-body"></div>
+    </div>
+  </section>
+
+  <!-- SECTION 03: CURATED VIDEO HUB -->
+  <section class="section" id="videos" aria-labelledby="videos-heading">
+    <div class="section__head">
+      <div class="section__k">03 / Video Tracks</div>
+      <h2 id="videos-heading" data-ui="sec.video.h2">B 站 &amp; YouTube 双轨视频精讲</h2>
+      <p class="section__sub" data-ui="sec.video.sub">不想读长文？按阶段直达 B 站中文高播教程、YouTube 官方一手工作坊，以及 Agentrib 官方原创讲解频道。</p>
+    </div>
+
+    <div class="channel-banner" id="channel-banner"></div>
+
+    <div class="filter-bar" id="video-filter-bar">
+      <div class="filter-pills" id="video-platform-filters"></div>
+      <label class="filter-select-wrap">
+        <span class="sr-only" data-ui="video.stageFilter">按阶段筛选</span>
+        <select id="video-stage-select" class="filter-select"></select>
+      </label>
+    </div>
+
+    <div class="video-grid" id="video-grid"></div>
+  </section>
+
+  <!-- SECTION 04: 6-LEVEL LOGIC-FIRST PROJECT LADDER -->
+  <section class="section" id="projects" aria-labelledby="projects-heading">
+    <div class="section__head">
+      <div class="section__k">04 / Logic-First Project Ladder</div>
+      <h2 id="projects-heading" data-ui="sec.proj.h2">6 级 AI 协作实战阶梯</h2>
+      <p class="section__sub" id="projects-philosophy"></p>
+    </div>
+
+    <div class="project-grid" id="project-grid"></div>
+  </section>
+
+  <!-- SECTION 05: AUTOMATED FRONTIER TECH RADAR -->
+  <section class="section" id="radar" aria-labelledby="radar-heading">
+    <div class="section__head section__head--row">
+      <div>
+        <div class="section__k">05 / Living Tech Radar</div>
+        <h2 id="radar-heading" data-ui="sec.radar.h2">前沿技术路线雷达</h2>
+        <p class="section__sub" data-ui="sec.radar.sub">通过 GitHub Actions 每周自动追踪官方博客与核心开源仓库动态，自动提 PR 保持路线不过时。</p>
+      </div>
+      <div class="radar-meta" id="radar-meta"></div>
+    </div>
+
+    <div class="radar-rings" id="radar-rings" role="tablist" aria-label="雷达环筛选"></div>
+    <div class="radar-quad-grid" id="radar-quad-grid"></div>
+
+    <h3 class="subhead" data-ui="radar.feedHeading">最新追踪动态</h3>
+    <div class="radar-feed" id="radar-feed"></div>
+  </section>
+</main>
+
+<!-- DIAGRAM LIGHTBOX -->
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="高清架构图预览">
+  <div class="lightbox__backdrop" id="lightbox-backdrop"></div>
+  <div class="lightbox__dialog">
+    <div class="lightbox__head">
+      <span id="lightbox-title"></span>
+      <button type="button" class="mini-btn" id="lightbox-close" data-ui="lightbox.close">关闭 ESC</button>
+    </div>
+    <div class="lightbox__stage" id="lightbox-stage"></div>
+  </div>
+</div>
+
+<!-- COPY TOAST -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<footer class="footer">
+  <div class="footer__inner">
+    <div class="footer__brand">
+      <svg class="logo__svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <path class="rib-primary" d="M24.5 9H34L18 55H8.5L24.5 9Z"/>
+        <path class="rib-primary" d="M35.7 17H42.3L45.6 26.5H32.4L35.7 17Z"/>
+        <path class="rib-core" d="M30.8 31.25H47.2L50.5 40.75H27.5L30.8 31.25Z"/>
+        <path class="rib-primary" d="M25.8 45.5H52.2L55.5 55H22.5L25.8 45.5Z"/>
+      </svg>
+      <span data-ui="footer.tag">© 2026 Agentrib 工作室 · Hello Agentrib 开源学习路线</span>
+    </div>
+    <div class="footer__links">
+      <a href="https://agentrib.com/" id="footer-home" data-ui="footer.home">Agentrib 主页</a>
+      <a href="https://space.bilibili.com/1652078084" target="_blank" rel="noopener noreferrer" data-ui="footer.bilibili">B 站官方频道</a>
+      <a href="https://github.com/PhongFeng/hello-agentrib" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="llms.txt" target="_blank" rel="noopener noreferrer">llms.txt</a>
+    </div>
+  </div>
+</footer>
+
+<script src="learn-data.js"></script>
+<script src="learn.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 380" width="920" height="380" role="img" aria-label="Stage 02: 上下文腐烂 vs 上下文工程对比图">
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(0,0,0,0.045)" stroke-width="1"/>
+    </pattern>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#6B6B6B"/>
+    </marker>
+    <marker id="arr-brand" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#C23E0B"/>
+    </marker>
+    <marker id="arr-c1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0D7F5C"/>
+    </marker>
+    <marker id="arr-danger" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#B91C1C"/>
+    </marker>
+  </defs>
+  <rect width="920" height="380" rx="12" fill="#FFFFFF"/>
+  <rect width="920" height="380" rx="12" fill="url(#grid)"/>
+  <rect x="0.5" y="0.5" width="919" height="379" rx="12" fill="none" stroke="rgba(0,0,0,0.14)"/>
+  <g transform="translate(28, 22)">
+    <g transform="scale(0.36)">
+      <path d="M24.5 9H34L18 55H8.5L24.5 9Z" fill="#000000"/>
+      <path d="M35.7 17H42.3L45.6 26.5H32.4L35.7 17Z" fill="#000000"/>
+      <path d="M30.8 31.25H47.2L50.5 40.75H27.5L30.8 31.25Z" fill="#DF4F16"/>
+      <path d="M25.8 45.5H52.2L55.5 55H22.5L25.8 45.5Z" fill="#000000"/>
+    </g>
+    <text x="32" y="16" font-family="'JetBrains Mono','Cascadia Mono',Consolas,monospace" font-size="11" font-weight="600" letter-spacing="1.2" fill="#C23E0B">STAGE 02 · CONTEXT ENGINEERING &amp; MEMORY</text>
+    <text x="864" y="16" text-anchor="end" font-family="'Inter','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="12" fill="#6B6B6B">管理工作台面积，远比写万字 Prompt 重要</text>
+  </g>
+  <line x1="28" y1="54" x2="892" y2="54" stroke="rgba(0,0,0,0.14)"/>
+  <rect x="28" y="72" width="864" height="122" rx="12" fill="rgba(185,28,28,0.10)" stroke="#B91C1C" stroke-dasharray="5 4"/><text x="48" y="96" font-family="'JetBrains Mono','Cascadia Mono',Consolas,monospace" font-size="11.5" font-weight="600" fill="#B91C1C">❌ 反模式：上下文腐烂（CONTEXT ROT）—— 桌面堆满废纸导致模型变笨</text><rect x="48" y="112" width="824" height="44" rx="8" fill="#FFFFFF" stroke="#B91C1C"/><rect x="52" y="116" width="110" height="36" rx="5" fill="#F2F2F2"/><text x="107" y="138" text-anchor="middle" font-family="'Inter','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11" fill="#4A4A4A">原始目标(被挤偏)</text><rect x="166" y="116" width="330" height="36" rx="5" fill="rgba(185,28,28,0.10)" stroke="#B91C1C"/><text x="331" y="138" text-anchor="middle" font-family="'Inter','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.5" font-weight="600" fill="#B91C1C">50,000 字整页原始 HTML / 广告脚本</text><rect x="500" y="116" width="240" height="36" rx="5" fill="rgba(185,28,28,0.10)" stroke="#B91C1C"/><text x="620" y="138" text-anchor="middle" font-family="'Inter','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.5" font-weight="600" fill="#B91C1C">18 轮旧报错堆栈噪音</text><rect x="744" y="116" width="124" height="36" rx="5" fill="#B91C1C"/><text x="806" y="138" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Mono',Consolas,monospace" font-size="11" font-weight="700" fill="#FFFFFF">96% FULL!</text><text x="48" y="178" font-family="'Inter','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.5" fill="#4A4A4A">后果：费用飙升 · 延迟翻倍 · 注意力被噪音稀释 · 忘记最初规则</text><rect x="28" y="212" width="864" height="148" rx="12" fill="#F7F7F7" stroke="#0D7F5C"/><text x="48" y="236" font-family="'JetBrains Mono','Cascadia Mono',Consolas,monospace" font-size="11.5" font-weight="600" fill="#0D7F5C">✅ 正解：上下文工程（CONTEXT ENGINEERING）—— 只留高信噪比工作台</text><g><rect x="48" y="250" width="230" height="90" rx="10" fill="rgba(13,127,92,0.10)" stroke="#0D7F5C" stroke-width="1.2"/><rect x="48" y="260" width="3.5" height="70" rx="2" fill="#0D7F5C"/><text x="62" y="272" font-family="'JetBrains Mono','Cascadia Mono',Consolas,monospace" font-size="10.5" font-weight="600" fill="#0D7F5C">01 · 固定前缀</text><text x="62" y="292" font-family="'Inter','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="13.5" font-weight="700" fill="#000000">Prompt Cache 命中</text><text x="62" y="310" font-family="'Inter','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.5" fill="#4A4A4A">静态指令 + 工具定义放最前</text><text x="62" y="326" font-family="'Inter','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.5" fill="#4A4A4A">重复调用直降 70%+ 成本</text></g><g><rect x="296" y="250" width="274" height="90" rx="10" fill="rgba(196,65,14,0.09)" stroke="rgba(196,65,14,0.45)" stroke-width="1.2"/><rect x="296" y="260" width="3.5" height="70" rx="2" fill="#C23E0B"/><text x="310" y="272" font-family="'JetBrains Mono','Cascadia Mono',Consolas,monospace" font-size="10.5" font-weight="600" fill="#C23E0B">02 · COMPACTION</text><text x="310" y="292" font-family="'Inter','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="13.5" font-weight="700" fill="#000000">周期性摘要压缩</text><text x="310" y="310" font-family="'Inter','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.5" fill="#4A4A4A">旧试错日志 → 5 条已验证结论</text><text x="310" y="326" font-family="'Inter','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.5" fill="#4A4A4A">上下文始终保持在 35% 健康水位</text></g><g><rect x="588" y="250" width="284" height="90" rx="10" fill="rgba(3,105,161,0.10)" stroke="#0369A1" stroke-width="1.2"/><rect x="588" y="260" width="3.5" height="70" rx="2" fill="#0369A1"/><text x="602" y="272" font-family="'JetBrains Mono','Cascadia Mono',Consolas,monospace" font-size="10.5" font-weight="600" fill="#0369A1">03 · 外部档案柜</text><text x="602" y="292" font-family="'Inter','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="13.5" font-weight="700" fill="#000000">渐进加载 + 长期记忆</text><text x="602" y="310" font-family="'Inter','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.5" fill="#4A4A4A">先看目录索引，按需拉取片段</text><text x="602" y="326" font-family="'Inter','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="11.5" fill="#4A4A4A">跨会话偏好存外部 RAG/Memory</text></g>
+</svg>
