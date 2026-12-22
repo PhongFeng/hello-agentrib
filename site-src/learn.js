@@ -6,7 +6,7 @@
     zh: {
       'skip': '跳到正文内容',
       'brand.learn': '学习路线',
-      'nav.roadmap': '全景路线',
+      'nav.roadmap': '学习路线',
       'nav.simulators': '仿真模拟',
       'nav.games': '游戏工坊',
       'nav.videos': '视频精选',
@@ -18,14 +18,8 @@
       'hero.h1.em2': 'AI Agent',
       'hero.h1.post': '。',
       'hero.sub': '告别枯燥代码墙与万字长文。先用生活类比、仿真模拟与闯关游戏吃透底层逻辑，再配精选视频讲解，直接组装并交付能上线的 AI Agent。',
-      'hero.cta1': '开始看图学 Stage 00',
-      'hero.ctaGame': '进入游戏工坊 →',
-      'hero.cta2': '体验 4 个仿真模拟',
-      'hero.cta3': 'Agentrib 原创视频 ↗',
-      'persona.label': '快速高亮你的路线：',
-      'persona.all': '查看全部 9 阶段',
       'sec.inspector.h2': '一图看懂当前阶段',
-      'sec.inspector.sub': '点上方路线图或下方数字编号切换阶段；每页坚持“1 张架构图 + 1 句类比 + 3 条核心要点”。',
+      'sec.inspector.sub': '点击下方数字编号自由切换 9 个阶段；每页坚持“1 张架构图 + 1 句类比 + 3 条核心要点”。',
       'progress.export': '导出进度',
       'progress.import': '导入',
       'progress.reset': '重置',
@@ -35,8 +29,11 @@
       'sim.tab.context': '上下文膨胀与压缩',
       'sim.tab.harness': 'Harness / MCP / 权限门控',
       'sim.tab.multiagent': '多智能体 4 拓扑对比',
+      'sec.games.h2': '游戏工坊',
+      'sec.games.sub': '在玩游戏的过程中吃透 AI Agent 底层逻辑，亲手装配、调试并造出你的 AI。',
+      'sec.games.more': '进入游戏工坊二级页 →',
       'sec.video.h2': '精选视频讲解',
-      'sec.video.sub': '不想读长文？按阶段直达 Agentrib 原创视频讲解与全球一手精选课程，不局限于单一平台。',
+      'sec.video.sub': '不想读长文？按阶段直达 Agentrib 原创视频讲解与全球一手精选课程。',
       'video.stageFilter': '按阶段筛选',
       'sec.proj.h2': '6 级 AI 协作实战阶梯',
       'sec.radar.h2': '前沿技术路线雷达',
@@ -62,14 +59,8 @@
       'hero.h1.em2': 'Diagrams, Simulations, Videos & Games',
       'hero.h1.post': '.',
       'hero.sub': 'Skip walls of text and hand-typed boilerplate. Grasp core logic via analogies, simulations, and playable agent-building games, then ship with AI.',
-      'hero.cta1': 'Start Stage 00 Visually',
-      'hero.ctaGame': 'Open Game Arcade →',
-      'hero.cta2': 'Try 4 Simulations',
-      'hero.cta3': 'Agentrib Original Videos ↗',
-      'persona.label': 'Highlight a track:',
-      'persona.all': 'All 9 Stages',
       'sec.inspector.h2': 'Visual Stage Inspector',
-      'sec.inspector.sub': 'Pick any stage above or below — every stage stays focused: 1 schematic + 1 analogy + 3 crisp takeaways.',
+      'sec.inspector.sub': 'Switch across all 9 stages below — every stage stays focused: 1 schematic + 1 analogy + 3 crisp takeaways.',
       'progress.export': 'Export JSON',
       'progress.import': 'Import',
       'progress.reset': 'Reset',
@@ -79,8 +70,11 @@
       'sim.tab.context': 'Context Rot & Compaction',
       'sim.tab.harness': 'Harness, MCP & HITL Gate',
       'sim.tab.multiagent': 'Multi-Agent Topologies',
+      'sec.games.h2': 'Game Arcade',
+      'sec.games.sub': 'Learn AI Agent mechanics by playing — assemble, stress-test, and export your own working AI.',
+      'sec.games.more': 'Open Game Arcade Hub →',
       'sec.video.h2': 'Curated Video Guides',
-      'sec.video.sub': 'Prefer watching over reading? Jump straight to Agentrib original breakdowns and first-party video talks across platforms.',
+      'sec.video.sub': 'Prefer watching over reading? Jump straight to Agentrib original breakdowns and curated video talks.',
       'video.stageFilter': 'Filter by stage',
       'sec.proj.h2': '6-Level Logic-First Project Ladder',
       'sec.radar.h2': 'Living Frontier Tech Radar',
@@ -224,12 +218,12 @@
 
   function updateProgressUI() {
     var st = getProgressStats();
-    var pill = document.getElementById('nav-progress-text');
+    var pill = document.getElementById('inspector-progress-text');
     var label = document.getElementById('global-progress-label');
     var fill = document.getElementById('global-progress-fill');
     if (pill) pill.textContent = st.done + ' / ' + st.total;
     if (label) {
-      label.textContent = (state.lang === 'zh' ? '总体进度 ' : 'Progress ') + st.pct + '% (' + st.done + '/' + st.total + ')';
+      label.textContent = (state.lang === 'zh' ? '总体进度 ' : 'Progress ') + st.pct + '%';
     }
     if (fill) fill.style.width = st.pct + '%';
   }
@@ -287,73 +281,45 @@
     renderAll();
   }
 
-  /* ---------- Render Persona Bar & Panoramic Roadmap ---------- */
-  function renderPersonaBar() {
-    var el = document.getElementById('persona-bar');
-    if (!el) return;
-    var activePersonaObj = DATA.roadmap.personas.find(function (p) { return p.id === state.persona; });
-    var html = '<span class="persona-bar__label">' + esc(UI[state.lang]['persona.label']) + '</span>';
-    html += '<button type="button" class="persona-pill' + (state.persona === 'all' ? ' is-active' : '') + '" data-persona="all">' + esc(UI[state.lang]['persona.all']) + '</button>';
-    DATA.roadmap.personas.forEach(function (p) {
-      html += '<button type="button" class="persona-pill' + (state.persona === p.id ? ' is-active' : '') + '" data-persona="' + esc(p.id) + '">' + esc(L(p.label)) + '</button>';
-    });
-    if (activePersonaObj) {
-      html += '<div class="persona-hint">' + esc(L(activePersonaObj.tagline)) + ' · <strong>' + esc(L(activePersonaObj.duration)) + '</strong></div>';
-    }
-    el.innerHTML = html;
-    el.querySelectorAll('[data-persona]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        state.persona = btn.getAttribute('data-persona');
-        renderPersonaBar();
-        renderRoadmapBoard();
+  /* ---------- Render Game Arcade Section on /learn/ ---------- */
+  function loadForgeSummary() {
+    try {
+      var raw = localStorage.getItem('agentrib:game:agent-forge');
+      var prog = raw ? JSON.parse(raw) : { levels: {} };
+      var passed = 0; var stars = 0;
+      Object.keys(prog.levels || {}).forEach(function (k) {
+        var st = prog.levels[k];
+        if (st && st.passed) { passed++; stars += Math.min(3, Number(st.stars) || 0); }
       });
-    });
+      return { passed: passed, stars: stars };
+    } catch (e) {
+      return { passed: 0, stars: 0 };
+    }
   }
 
-  function renderRoadmapBoard() {
-    var el = document.getElementById('roadmap');
-    if (!el) return;
-    var activePersonaObj = DATA.roadmap.personas.find(function (p) { return p.id === state.persona; });
-    var html = '';
-    DATA.roadmap.phases.forEach(function (phase) {
-      var stages = DATA.roadmap.stages.filter(function (s) { return s.phase === phase.id; });
-      html += '<div class="phase-col">';
-      html += '<div class="phase-col__head">';
-      html += '<div class="phase-col__code">PHASE ' + esc(phase.index) + '</div>';
-      html += '<h3 class="phase-col__title">' + esc(L(phase.title)) + '</h3>';
-      html += '</div>';
-      stages.forEach(function (s) {
-        var selected = s.id === state.selectedStageId;
-        var dimmed = activePersonaObj && activePersonaObj.stageIds.indexOf(s.id) === -1;
-        var done = isStageComplete(s);
-        var vidCount = DATA.videos.videos.filter(function (v) { return v.stageId === s.id; }).length;
-        html += '<button type="button" class="rm-node' + (selected ? ' is-selected' : '') + (dimmed ? ' is-dimmed' : '') + '" data-stage-pick="' + esc(s.id) + '">';
-        html += '<div class="rm-node__top">';
-        html += '<span class="rm-node__idx">STAGE ' + esc(s.index) + ' · ' + esc(L(s.estimatedTime)) + '</span>';
-        html += '<span class="rm-node__badges">';
-        if (s.simulator) html += '<span class="tag-chip tag-chip--sim">' + (state.lang === 'zh' ? '仿真模拟' : 'SIM') + '</span>';
-        if (s.gameLevel) html += '<span class="tag-chip tag-chip--game">' + (state.lang === 'zh' ? '游戏' : 'PLAY') + '</span>';
-        if (vidCount) html += '<span class="tag-chip">' + vidCount + (state.lang === 'zh' ? ' 视频' : ' VID') + '</span>';
-        if (done) html += '<span class="tag-chip tag-chip--done">✓</span>';
-        html += '</span></div>';
-        html += '<div class="rm-node__title">' + esc(L(s.title)) + '</div>';
-        html += '<div class="rm-node__sub">' + esc(L(s.subtitle)) + '</div>';
-        html += '</button>';
-      });
-      html += '</div>';
-    });
-    el.innerHTML = html;
-    el.querySelectorAll('[data-stage-pick]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        state.selectedStageId = btn.getAttribute('data-stage-pick');
-        state.stageTab = 'logic';
-        renderRoadmapBoard();
-        renderStageRail();
-        renderStageCard();
-        var target = document.getElementById('stage-inspector');
-        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      });
-    });
+  function renderGamesSection() {
+    var grid = document.getElementById('learn-games-grid');
+    if (!grid || !DATA.games || !Array.isArray(DATA.games.games)) return;
+    var zh = state.lang === 'zh';
+    var forgeStats = loadForgeSummary();
+    grid.innerHTML = DATA.games.games.map(function (g) {
+      var isLive = g.status === 'live';
+      var feats = (L(g.features) || []).map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('');
+      var rightTag = (isLive && g.id === 'agent-forge')
+        ? '<span class="tag-chip tag-chip--done">' + (zh ? '已通关 ' : 'Cleared ') + forgeStats.passed + '/7 · ★' + forgeStats.stars + '</span>'
+        : '<span class="tag-chip">' + esc(g.engine) + '</span>';
+      var actions = isLive
+        ? '<a class="btn btn--main" href="games/' + esc(g.path) + '">' + (zh ? '▶ 开始闯关' : '▶ Play Campaign') + '</a>' +
+          '<a class="btn btn--ghost" href="games/' + esc(g.path) + '?mode=sandbox">' + (zh ? '⚡ 自由造 AI 沙盒' : '⚡ AI Sandbox') + '</a>'
+        : '<span class="tag-chip">' + esc(L(g.badge)) + ' · ' + esc(g.engine) + '</span>';
+      return '<article class="acard ' + (isLive ? 'acard--live' : 'acard--soon') + '">' +
+        '<div class="acard__top"><span class="tag-chip' + (isLive ? ' tag-chip--game' : '') + '">' + esc(L(g.badge)) + '</span>' + rightTag + '</div>' +
+        '<h3 class="acard__title">' + esc(L(g.title)) + '</h3>' +
+        '<p class="acard__desc">' + esc(L(g.tagline)) + '</p>' +
+        '<ul class="acard__list">' + feats + '</ul>' +
+        '<div class="acard__foot">' + actions + '</div>' +
+        '</article>';
+    }).join('');
   }
 
   /* ---------- Render Stage Rail & Inspector ---------- */
@@ -374,7 +340,6 @@
     el.querySelectorAll('[data-rail]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         state.selectedStageId = btn.getAttribute('data-rail');
-        renderRoadmapBoard();
         renderStageRail();
         renderStageCard();
       });
@@ -497,7 +462,6 @@
       btn.addEventListener('click', function () {
         state.selectedStageId = btn.getAttribute('data-jump-stage');
         state.stageTab = 'logic';
-        renderRoadmapBoard();
         renderStageRail();
         renderStageCard();
       });
@@ -515,7 +479,6 @@
         else delete state.progress[cid];
         saveProgress();
         updateProgressUI();
-        renderRoadmapBoard();
         renderStageRail();
         renderStageCard();
       });
@@ -1056,12 +1019,11 @@
     applyStaticUI();
     syncHomeLinks();
     updateProgressUI();
-    renderPersonaBar();
-    renderRoadmapBoard();
     renderStageRail();
     renderStageCard();
     renderSimTabs();
     renderSimulator();
+    renderGamesSection();
     renderVideos();
     renderProjects();
     renderRadar();

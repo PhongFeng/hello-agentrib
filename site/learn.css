@@ -232,7 +232,10 @@ main { max-width: var(--container); margin: 0 auto; padding: 0 24px 96px; }
 .mini-btn--danger:hover { border-color: var(--danger); color: var(--danger); }
 
 /* ---------- Hero & Panoramic Roadmap Board ---------- */
-.hero { padding-top: 44px; }
+.hero { padding-top: 40px; }
+.hero--compact { padding-bottom: 8px; }
+.hero--compact .hero__sub { margin-bottom: 0; }
+.section--first { padding-top: 38px; }
 .hero__top { max-width: 840px; }
 .hero h1 {
   margin: 16px 0 14px; font-family: var(--font-display);
@@ -511,6 +514,22 @@ main { max-width: var(--container); margin: 0 auto; padding: 0 24px 96px; }
 .bar-track { height: 9px; border-radius: 999px; background: var(--bg-subtle); overflow: hidden; }
 .bar-fill { height: 100%; background: var(--brand); transition: width 0.35s var(--ease); }
 
+/* ---------- Game Arcade Section on /learn/ ---------- */
+.arcade-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.acard {
+  display: flex; flex-direction: column; gap: 12px;
+  padding: 20px; border-radius: var(--radius-md); border: 1px solid var(--line-strong);
+  background: var(--bg-surface); box-shadow: var(--shadow-card);
+}
+.acard--live { border-color: var(--brand-border); }
+.acard--soon { border-style: dashed; opacity: 0.84; }
+.acard__top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.acard__title { margin: 0; font-family: var(--font-display); font-size: 19px; font-weight: 700; }
+.acard__desc { margin: 0; font-size: 13.5px; color: var(--fg-1); }
+.acard__list { margin: 0; padding-left: 18px; font-size: 13px; color: var(--fg-1); }
+.acard__list li { margin-bottom: 4px; }
+.acard__foot { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px; }
+
 /* ---------- Video Hub ---------- */
 .channel-banner {
   display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
@@ -632,7 +651,7 @@ main { max-width: var(--container); margin: 0 auto; padding: 0 24px 96px; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 980px) {
-  .roadmap-board, .video-grid, .radar-quad-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .roadmap-board, .arcade-grid, .video-grid, .radar-quad-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sim-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sim-stage-grid, .logic-grid { grid-template-columns: 1fr; }
 }
@@ -642,14 +661,13 @@ main { max-width: var(--container); margin: 0 auto; padding: 0 24px 96px; }
   .nav__actions { gap: 6px; flex-shrink: 0; }
   .nav__links { display: none; }
   .nav__menu-btn { display: inline-flex; }
-  .roadmap-board, .tldr-grid, .anti-row, .video-grid, .project-grid, .radar-quad-grid, .toggle-grid {
+  .roadmap-board, .arcade-grid, .tldr-grid, .anti-row, .video-grid, .project-grid, .radar-quad-grid, .toggle-grid {
     grid-template-columns: 1fr;
   }
   .stage-card { padding: 18px; }
   .sim-body { padding: 16px; }
 }
 @media (max-width: 560px) {
-  .progress-pill { display: none; }
   .logo { font-size: 15.5px; gap: 7px; }
   .nav__subbrand { font-size: 12px; }
 }

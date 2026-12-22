@@ -60,20 +60,15 @@
     </div>
 
     <nav class="nav__links" aria-label="学习导航">
-      <a href="#roadmap" data-ui="nav.roadmap">全景路线</a>
+      <a href="#stage-inspector" data-ui="nav.roadmap">学习路线</a>
       <a href="#simulators" data-ui="nav.simulators">仿真模拟</a>
-      <a href="games/" data-ui="nav.games">游戏工坊</a>
+      <a href="#games" data-ui="nav.games">游戏工坊</a>
       <a href="#videos" data-ui="nav.videos">视频精选</a>
       <a href="#projects" data-ui="nav.projects">实战蓝图</a>
       <a href="#radar" data-ui="nav.radar">技术雷达</a>
     </nav>
 
     <div class="nav__actions">
-      <a class="progress-pill" href="#stage-inspector" id="nav-progress-pill" title="查看我的学习进度">
-        <span class="progress-pill__dot" aria-hidden="true"></span>
-        <span id="nav-progress-text">0 / 27</span>
-      </a>
-
       <button type="button" class="icon-btn" id="theme-toggle" aria-label="切换到纯黑主题" aria-pressed="false">
         <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
@@ -99,9 +94,9 @@
 
   <div class="nav__drawer" id="nav-drawer">
     <nav class="nav__drawer-links" aria-label="移动端导航">
-      <a href="#roadmap" data-ui="nav.roadmap">全景路线</a>
+      <a href="#stage-inspector" data-ui="nav.roadmap">学习路线</a>
       <a href="#simulators" data-ui="nav.simulators">仿真模拟</a>
-      <a href="games/" data-ui="nav.games">游戏工坊</a>
+      <a href="#games" data-ui="nav.games">游戏工坊</a>
       <a href="#videos" data-ui="nav.videos">视频精选</a>
       <a href="#projects" data-ui="nav.projects">实战蓝图</a>
       <a href="#radar" data-ui="nav.radar">技术雷达</a>
@@ -112,7 +107,7 @@
 
 <main id="main">
   <!-- HERO -->
-  <section class="hero" id="top">
+  <section class="hero hero--compact" id="top">
     <div class="hero__top">
       <div class="eyebrow-pill">
         <span class="eyebrow-pill__dot" aria-hidden="true"></span>
@@ -124,31 +119,22 @@
       <p class="hero__sub" data-ui="hero.sub">
         告别枯燥代码墙与万字长文。先用生活类比、仿真模拟与闯关游戏吃透底层逻辑，再配精选视频讲解，直接组装并交付能上线的 AI Agent。
       </p>
-      <div class="hero__cta">
-        <a class="btn btn--main" href="#stage-inspector" data-ui="hero.cta1">开始看图学 Stage 00</a>
-        <a class="btn btn--ghost" href="games/" data-ui="hero.ctaGame">进入游戏工坊 →</a>
-        <a class="btn btn--ghost" href="#simulators" data-ui="hero.cta2">体验 4 个仿真模拟</a>
-        <a class="btn btn--ghost" href="https://space.bilibili.com/1652078084" target="_blank" rel="noopener noreferrer" data-ui="hero.cta3">Agentrib 原创视频 ↗</a>
-        <a class="btn btn--subtle" href="https://github.com/PhongFeng/hello-agentrib" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-      </div>
     </div>
-
-    <!-- Persona Selector -->
-    <div class="persona-bar" id="persona-bar" role="group" aria-label="按目标筛选推荐路径"></div>
-
-    <!-- Interactive Panoramic Visual Roadmap -->
-    <div class="roadmap-board" id="roadmap" aria-label="9 阶段全景路线图"></div>
   </section>
 
   <!-- SECTION 01: STAGE VISUAL INSPECTOR -->
-  <section class="section" id="stage-inspector" aria-labelledby="inspector-heading">
+  <section class="section section--first" id="stage-inspector" aria-labelledby="inspector-heading">
     <div class="section__head section__head--row">
       <div>
         <div class="section__k">01 / Visual Stage Inspector</div>
         <h2 id="inspector-heading" data-ui="sec.inspector.h2">一图看懂当前阶段</h2>
-        <p class="section__sub" data-ui="sec.inspector.sub">点上方路线图或下方数字编号切换阶段；每页坚持“1 张架构图 + 1 句类比 + 3 条核心要点”。</p>
+        <p class="section__sub" data-ui="sec.inspector.sub">点击下方数字编号自由切换 9 个阶段；每页坚持“1 张架构图 + 1 句类比 + 3 条核心要点”。</p>
       </div>
       <div class="progress-tools">
+        <span class="progress-pill" id="inspector-progress-pill" title="已完成验收项">
+          <span class="progress-pill__dot" aria-hidden="true"></span>
+          <span id="inspector-progress-text">0 / 27</span>
+        </span>
         <div class="progress-meter">
           <span class="progress-meter__label" id="global-progress-label">总体进度 0%</span>
           <div class="progress-meter__track"><div class="progress-meter__fill" id="global-progress-fill"></div></div>
@@ -199,12 +185,26 @@
     </div>
   </section>
 
-  <!-- SECTION 03: CURATED VIDEO HUB -->
+  <!-- SECTION 03: GAME ARCADE -->
+  <section class="section" id="games" aria-labelledby="games-heading">
+    <div class="section__head section__head--row">
+      <div>
+        <div class="section__k">03 / Game Arcade</div>
+        <h2 id="games-heading" data-ui="sec.games.h2">游戏工坊</h2>
+        <p class="section__sub" data-ui="sec.games.sub">在玩游戏的过程中吃透 AI Agent 底层逻辑，亲手装配、调试并造出你的 AI。</p>
+      </div>
+      <a class="btn btn--ghost" href="games/" data-ui="sec.games.more">进入游戏工坊二级页 →</a>
+    </div>
+
+    <div class="arcade-grid" id="learn-games-grid"></div>
+  </section>
+
+  <!-- SECTION 04: CURATED VIDEO HUB -->
   <section class="section" id="videos" aria-labelledby="videos-heading">
     <div class="section__head">
-      <div class="section__k">03 / Video Tracks</div>
+      <div class="section__k">04 / Video Tracks</div>
       <h2 id="videos-heading" data-ui="sec.video.h2">精选视频讲解</h2>
-      <p class="section__sub" data-ui="sec.video.sub">不想读长文？按阶段直达 Agentrib 原创视频讲解与全球一手精选课程，不局限于单一平台。</p>
+      <p class="section__sub" data-ui="sec.video.sub">不想读长文？按阶段直达 Agentrib 原创视频讲解与全球一手精选课程。</p>
     </div>
 
     <div class="channel-banner" id="channel-banner"></div>
@@ -220,10 +220,10 @@
     <div class="video-grid" id="video-grid"></div>
   </section>
 
-  <!-- SECTION 04: 6-LEVEL LOGIC-FIRST PROJECT LADDER -->
+  <!-- SECTION 05: 6-LEVEL LOGIC-FIRST PROJECT LADDER -->
   <section class="section" id="projects" aria-labelledby="projects-heading">
     <div class="section__head">
-      <div class="section__k">04 / Logic-First Project Ladder</div>
+      <div class="section__k">05 / Logic-First Project Ladder</div>
       <h2 id="projects-heading" data-ui="sec.proj.h2">6 级 AI 协作实战阶梯</h2>
       <p class="section__sub" id="projects-philosophy"></p>
     </div>
@@ -231,11 +231,11 @@
     <div class="project-grid" id="project-grid"></div>
   </section>
 
-  <!-- SECTION 05: AUTOMATED FRONTIER TECH RADAR -->
+  <!-- SECTION 06: AUTOMATED FRONTIER TECH RADAR -->
   <section class="section" id="radar" aria-labelledby="radar-heading">
     <div class="section__head section__head--row">
       <div>
-        <div class="section__k">05 / Living Tech Radar</div>
+        <div class="section__k">06 / Living Tech Radar</div>
         <h2 id="radar-heading" data-ui="sec.radar.h2">前沿技术路线雷达</h2>
         <p class="section__sub" data-ui="sec.radar.sub">通过 GitHub Actions 每周自动追踪官方博客与核心开源仓库动态，自动提 PR 保持路线不过时。</p>
       </div>
