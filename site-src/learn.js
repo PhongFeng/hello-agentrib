@@ -1068,7 +1068,7 @@
     var blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), progress: state.progress }, null, 2)], { type: 'application/json' });
     var a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = 'hello-agentrib-progress.json';
+    a.download = 'HelloAgentrib-progress.json';
     a.click();
     URL.revokeObjectURL(a.href);
     showToast(state.lang === 'zh' ? '已导出学习进度 JSON ✓' : 'Progress JSON exported ✓');

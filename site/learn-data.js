@@ -4,7 +4,7 @@ window.__HELLO_AGENTRIB_DATA__ = {
     "updatedAt": "2026-12-22",
     "meta": {
       "name": "Hello Agentrib",
-      "repo": "https://github.com/PhongFeng/hello-agentrib",
+      "repo": "https://github.com/PhongFeng/HelloAgentrib",
       "siteUrl": "https://agentrib.com/learn/",
       "homeUrl": "https://agentrib.com/",
       "bilibiliChannel": "https://space.bilibili.com/1652078084"

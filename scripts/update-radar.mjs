@@ -10,7 +10,7 @@ const RADAR_PATH = path.join(ROOT, 'data', 'radar.json');
 
 const dryRun = process.argv.includes('--dry-run');
 const headers = {
-  'User-Agent': 'hello-agentrib-radar/1.0 (+https://github.com/PhongFeng/hello-agentrib)',
+  'User-Agent': 'HelloAgentrib-radar/1.0 (+https://github.com/PhongFeng/HelloAgentrib)',
   'Accept': 'application/vnd.github+json, application/xml, text/xml;q=0.9, */*;q=0.8'
 };
 if (process.env.GITHUB_TOKEN) {

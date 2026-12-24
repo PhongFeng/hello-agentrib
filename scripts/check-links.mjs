@@ -76,7 +76,7 @@ async function checkExternal(url) {
       method: 'GET',
       redirect: 'follow',
       signal: ctrl.signal,
-      headers: { 'User-Agent': 'Mozilla/5.0 (compatible; hello-agentrib-link-checker/1.0)' }
+      headers: { 'User-Agent': 'Mozilla/5.0 (compatible; HelloAgentrib-link-checker/1.0)' }
     });
     if (res.status >= 200 && res.status < 400) return { url, status: 'ok', code: res.status };
     if (res.status === 403 || res.status === 412 || res.status === 429) {
